@@ -1,0 +1,13 @@
+algo,fleet,scenario,n_runs,completed_total,collision_tasks_total,collision_rate_mean_pct,collision_rate_std_pct,collision_rate_ci95_pct,runs_with_collisions
+multi_chomp,r2,grouped,3,0,0,,,,0
+multi_chomp,r4,grouped,3,0,0,,,,0
+multi_chomp,r6,dynamic,3,0,0,,,,0
+multi_chomp,r6,grouped,3,0,0,,,,0
+multi_chomp,r6,mixed,3,0,0,,,,0
+multi_chomp,r6,random,3,0,0,,,,0
+rolling_chomp,r2,grouped,3,0,0,,,,0
+rolling_chomp,r4,grouped,3,0,0,,,,0
+rolling_chomp,r6,dynamic,3,0,0,,,,0
+rolling_chomp,r6,grouped,3,0,0,,,,0
+rolling_chomp,r6,mixed,3,0,0,,,,0
+rolling_chomp,r6,random,3,0,0,,,,0

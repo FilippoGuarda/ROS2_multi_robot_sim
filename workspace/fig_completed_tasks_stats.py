@@ -15,6 +15,16 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
+plt.rcParams.update({
+    "font.size": 14,
+    "axes.titlesize": 16,
+    "axes.labelsize": 14,
+    "xtick.labelsize": 12,
+    "ytick.labelsize": 12,
+    "legend.fontsize": 12,
+    "figure.titlesize": 18,
+})
+
 from logstats_common import (
     ALGO_COLOR,
     ALGO_LONG,
@@ -52,7 +62,6 @@ for (algo, fleet, scenario), g in per_run.groupby(["algo", "fleet", "scenario"])
             "completed_ci_hi": m + (half if not np.isnan(half) else 0.0),
             "completed_min": int(g["completed_at_deadline"].min()),
             "completed_max": int(g["completed_at_deadline"].max()),
-            "collision_tasks_total": int(g["collision_tasks"].sum()),
             "makespan_mean_sec": mk,
             "makespan_ci95_sec": hk,
         }
@@ -60,11 +69,16 @@ for (algo, fleet, scenario), g in per_run.groupby(["algo", "fleet", "scenario"])
 summary = pd.DataFrame(rows)
 summary.to_csv(OUT_DIR / "completed_tasks_summary_stats.csv", index=False)
 
+# Two panels: (A) r2/r4/r6 grouped, (B) r6 scenarios (grouped/mixed/random) side-by-side
 setups = setup_order(alloc)
-fig, ax = plt.subplots(figsize=(max(7.0, 1.8 * len(setups)), 6.0))
+fig, axes = plt.subplots(1, 2, figsize=(14, 6))
+
+# Panel A: r2/r4/r6 grouped
+ax = axes[0]
+grouped_setups = [(f, "grouped") for f in ["r2", "r4", "r6"] if any(r.fleet == f and r.scenario == "grouped" for r in alloc)]
 bar_w = 0.34
-labels = []
-for i, (fleet, scenario) in enumerate(setups):
+labels_a = []
+for i, (fleet, scenario) in enumerate(grouped_setups):
     counts = []
     for j, algo in enumerate(ALGO_ORDER):
         g = per_run[
@@ -89,31 +103,61 @@ for i, (fleet, scenario) in enumerate(setups):
             capsize=3,
             error_kw=dict(ecolor="black", lw=1.2),
         )
-        txt = f"{m:.1f} \u00b1 {sd:.1f}" if pd.notna(sd) else f"{m:.1f}"
-        ax.annotate(
-            txt,
-            (pos, m + err),
-            textcoords="offset points",
-            xytext=(0, 4),
-            ha="center",
-            va="bottom",
-            fontsize=8,
-        )
-        counts.append((ALGO_SHORT[algo], int(len(g))))
-    labels.append(f"{fleet} {scenario}\n(" + ", ".join(f"{a}: {k}" for a, k in counts if k > 0) + ")")
+        # txt = f"{m:.1f} \u00b1 {sd:.1f}" if pd.notna(sd) else f"{m:.1f}"
+        # ax.annotate(txt, (pos, m + err), textcoords="offset points", xytext=(0, 4), ha="center", va="bottom", fontsize=8)
+    #     counts.append((ALGO_SHORT[algo], int(len(g))))
+    labels_a.append(f"{fleet}")
 
-ax.set_xticks(range(len(setups)))
-ax.set_xticklabels(labels)
-ax.set_ylabel(f"Completed tasks at {DEADLINE_SEC:.0f} s deadline")
-ax.set_title(
-    "Task completion at deadline across runs\n"
-    "(bar: mean across runs; error bar: 95% CI; annotation: mean \u00b1 std)"
-)
+ax.set_xticks(range(len(grouped_setups)))
+ax.set_xticklabels(labels_a)
+ax.set_ylabel(f"Completed tasks at {DEADLINE_SEC:.0f}s deadline")
+ax.set_title("fleet size: r2/r4/r6")
 ax.grid(True, axis="y", alpha=0.3)
-handles = [
-    Patch(facecolor=ALGO_COLOR[a], alpha=0.85, label=ALGO_LONG[a]) for a in ALGO_ORDER
-]
+handles = [Patch(facecolor=ALGO_COLOR[a], alpha=0.85, label=ALGO_LONG[a]) for a in ALGO_ORDER]
 ax.legend(handles=handles, loc="best")
+
+# Panel B: r6 scenarios (grouped, mixed, random)
+ax = axes[1]
+r6_scenarios = [s for s in ["grouped", "mixed", "random"] if any(r.fleet == "r6" and r.scenario == s for r in alloc)]
+bar_w = 0.34
+labels_b = []
+for i, scenario in enumerate(r6_scenarios):
+    counts = []
+    for j, algo in enumerate(ALGO_ORDER):
+        g = per_run[
+            (per_run["algo"] == algo)
+            & (per_run["fleet"] == "r6")
+            & (per_run["scenario"] == scenario)
+        ]
+        if g.empty:
+            counts.append((ALGO_SHORT[algo], 0))
+            continue
+        m, half = ci95(g["completed_at_deadline"])
+        err = 0.0 if np.isnan(half) else half
+        sd = g["completed_at_deadline"].std(ddof=1)
+        pos = i + (j - 0.5) * bar_w
+        ax.bar(
+            pos,
+            m,
+            width=bar_w * 0.92,
+            color=ALGO_COLOR[algo],
+            alpha=0.85,
+            yerr=err,
+            capsize=3,
+            error_kw=dict(ecolor="black", lw=1.2),
+        )
+        # txt = f"{m:.1f} \u00b1 {sd:.1f}" if pd.notna(sd) else f"{m:.1f}"
+        # ax.annotate(txt, (pos, m + err), textcoords="offset points", xytext=(0, 4), ha="center", va="bottom", fontsize=8)
+        # counts.append((ALGO_SHORT[algo], int(len(g))))
+    labels_b.append(f"{scenario}")
+
+ax.set_xticks(range(len(r6_scenarios)))
+ax.set_xticklabels(labels_b)
+# ax.set_ylabel(f"Completed tasks at {DEADLINE_SEC:.0f} s deadline")
+ax.set_title("r6 scenarios")
+ax.grid(True, axis="y", alpha=0.3)
+ax.legend(handles=handles, loc="best")
+
 fig.tight_layout()
 out_png = OUT_DIR / "completed_tasks_stats.png"
 fig.savefig(out_png, dpi=200, bbox_inches="tight")

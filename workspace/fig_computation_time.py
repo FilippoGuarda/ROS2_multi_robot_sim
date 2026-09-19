@@ -1,16 +1,23 @@
-"""Per-cycle CHOMP computation time for both CHOMP variants.
+"""Computation-time comparison for batch and rolling CHOMP.
 
-Addresses reviewer comments on:
-  - quantitative computation times per optimization/update cycle to
-    substantiate real-time performance
-  - the fairness of the batch vs rolling comparison: cold-start full solves
-    (CHOMP_TIME_FULL, 100-iteration budget) are reported separately from
-    warm-start partial updates (CHOMP_TIME_PARTIAL, 10-iteration budget),
-    together with the iteration counts actually executed.
+The graph uses three explicit columns per experimental setup:
 
-Outputs one PNG per timing event (one graph per file):
-    output/computation_time_full.png      (CHOMP_TIME_FULL)
-    output/computation_time_partial.png   (CHOMP_TIME_PARTIAL)
+  1. Batch multi-CHOMP: full CHOMP/replan time only.
+  2. Rolling CHOMP: full replan time.
+  3. Rolling CHOMP: partial-update time.
+
+There is deliberately no batch partial-update column because batch
+multi-CHOMP does not perform partial updates.
+
+The two rolling timing events are configured below. Based on the current logs:
+  CHOMP_TIME_FULL = full CHOMP optimization timing.
+  REPLAN_FULL     = full rolling replan timing.
+
+If your partial-update event has a different name, change PARTIAL_TIME_EVENT
+to that exact event name after checking the `event` column in the metrics CSV.
+
+Outputs:
+    output/computation_time_per_cycle.png
     output/computation_time_per_run.csv
     output/computation_time_summary.csv
 """
@@ -22,138 +29,199 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
 from logstats_common import (
-    ALGO_COLOR,
     ALGO_LONG,
     ALGO_ORDER,
-    ALGO_SHORT,
-    CHOMP_EVENT_LABEL,
-    CHOMP_TIME_EVENTS,
     OUT_DIR,
-    chomp_time_samples,
     ci95,
     discover_runs,
     metrics_runs,
     setup_order,
+    time_event_samples,
 )
 
-runs_all = discover_runs()
-metrics = metrics_runs(runs_all)
+# --------------------------------------------------------------------------- #
+# Explicit event configuration
+# --------------------------------------------------------------------------- #
+BATCH_FULL_TIME_EVENT = "CHOMP_TIME_FULL"
+ROLLING_FULL_TIME_EVENT = "REPLAN_FULL"
+PARTIAL_TIME_EVENT = "CHOMP_TIME_PARTIAL"
+TIME_UNIT_SCALE = 1.0  # use 1000.0 if values are seconds but should be shown in ms
+VALUE_COLUMN = None
+
+EVENT_LABELS = {
+    "batch_full": "Batch multi-CHOMP\nfull",
+    "rolling_full": "Rolling CHOMP\nfull replan",
+    "rolling_partial": "Rolling CHOMP\npartial update",
+}
+EVENT_COLORS = {
+    "batch_full": "#E69F00",
+    "rolling_full": "#0072B2",
+    "rolling_partial": "#56B4E9",
+}
+
+
+def validate_event(runs, event):
+    """Fail with available event names if an explicit event is absent."""
+    available = set()
+    for r in runs:
+        df = pd.read_csv(r.path, usecols=["event"])
+        available.update(str(x) for x in df["event"].dropna().unique())
+    if event not in available:
+        raise SystemExit(
+            f"Configured timing event '{event}' was not found. Available events:\n  "
+            + "\n  ".join(sorted(available))
+            + "\nSet the corresponding *_TIME_EVENT variable in fig_computation_time.py."
+        )
+
+
+def samples_for(r, event):
+    s = time_event_samples(r, event, VALUE_COLUMN)
+    if s.empty:
+        return np.array([], dtype=float)
+    return s["cycle_time"].to_numpy(dtype=float) * TIME_UNIT_SCALE
+
+
+runs = discover_runs()
+metrics = metrics_runs(runs)
+if not metrics:
+    raise SystemExit("No metrics runs were found.")
+
+# Validate all three names before processing, so a typo is reported clearly.
+for event in (BATCH_FULL_TIME_EVENT, ROLLING_FULL_TIME_EVENT, PARTIAL_TIME_EVENT):
+    validate_event(metrics, event)
+
 OUT_DIR.mkdir(exist_ok=True)
 
+# Collect a separate per-run statistic for every method/event combination.
 rows = []
 for r in metrics:
-    for event in CHOMP_TIME_EVENTS:
-        s = chomp_time_samples(r, event)
-        if s.empty:
+    if r.algo == "multi_chomp":
+        event_map = {"batch_full": BATCH_FULL_TIME_EVENT}
+    elif r.algo == "rolling_chomp":
+        event_map = {
+            "rolling_full": ROLLING_FULL_TIME_EVENT,
+            "rolling_partial": PARTIAL_TIME_EVENT,
+        }
+    else:
+        continue
+
+    for column, event in event_map.items():
+        values = samples_for(r, event)
+        if values.size == 0:
             continue
-        v = s["cycle_time"].to_numpy()
         rows.append(
             {
-                "event": event,
                 "algo": r.algo,
                 "fleet": r.fleet,
                 "scenario": r.scenario,
                 "seed": r.seed,
                 "run_ts": r.run_ts,
-                "n_cycles": int(v.size),
-                "cycle_time_mean": float(v.mean()),
-                "cycle_time_median": float(np.median(v)),
-                "cycle_time_p95": float(np.percentile(v, 95)),
-                "cycle_time_max": float(v.max()),
-                "iterations_budget_mean": float(s["iterations"].mean()),
-                "iterations_executed_mean": float(s["iterations_executed"].mean()),
-                "round_trip_mean": float(s["round_trip"].mean()),
-                "total_compute_time": float(v.sum()),
+                "measurement": column,
+                "event": event,
+                "n_cycles": int(values.size),
+                "cycle_time_mean": float(values.mean()),
+                "cycle_time_std": float(values.std(ddof=1)) if values.size > 1 else np.nan,
+                "cycle_time_median": float(np.median(values)),
+                "cycle_time_p95": float(np.percentile(values, 95)),
+                "cycle_time_max": float(values.max()),
+                "total_compute_time": float(values.sum()),
             }
         )
+
 per_run = pd.DataFrame(rows)
 if per_run.empty:
-    raise SystemExit("No CHOMP_TIME_* events found in the metrics logs.")
+    raise SystemExit("No timing samples were found for the configured events.")
 per_run.to_csv(OUT_DIR / "computation_time_per_run.csv", index=False)
 
-rows = []
-for (event, algo, fleet, scenario), g in per_run.groupby(
-    ["event", "algo", "fleet", "scenario"]
-):
-    m, half = ci95(g["cycle_time_mean"])
-    rows.append(
+# Aggregate the same values used in the graph.
+summary_rows = []
+for (fleet, scenario, measurement), g in per_run.groupby(["fleet", "scenario", "measurement"]):
+    mean, half = ci95(g["cycle_time_mean"])
+    summary_rows.append(
         {
-            "event": event,
-            "algo": algo,
             "fleet": fleet,
             "scenario": scenario,
+            "measurement": measurement,
+            "event": g["event"].iloc[0],
             "n_runs": int(len(g)),
             "n_cycles_total": int(g["n_cycles"].sum()),
-            "cycle_time_mean_of_run_means": m,
-            "cycle_time_std_across_runs": g["cycle_time_mean"].std(ddof=1) if len(g) > 1 else float("nan"),
+            "cycle_time_mean_of_run_means": mean,
+            "cycle_time_std_across_runs": float(g["cycle_time_mean"].std(ddof=1)) if len(g) > 1 else np.nan,
             "cycle_time_ci95": half,
-            "cycle_time_median_pooled": float(g["cycle_time_median"].median()),
-            "cycle_time_p95_pooled": float(g["cycle_time_p95"].max()),
-            "cycle_time_max_pooled": float(g["cycle_time_max"].max()),
-            "iterations_budget_mean": float(g["iterations_budget_mean"].mean()),
-            "iterations_executed_mean": float(g["iterations_executed_mean"].mean()),
-            "round_trip_mean": float(g["round_trip_mean"].mean()),
+            "cycle_time_median_across_runs": float(g["cycle_time_median"].median()),
+            "cycle_time_p95_across_runs": float(g["cycle_time_p95"].median()),
+            "cycle_time_max_across_runs": float(g["cycle_time_max"].max()),
             "total_compute_time_mean": float(g["total_compute_time"].mean()),
         }
     )
-summary = pd.DataFrame(rows)
+summary = pd.DataFrame(summary_rows)
 summary.to_csv(OUT_DIR / "computation_time_summary.csv", index=False)
 
+# Create columns for each setup. The same graph contains all three timing
+# categories; missing categories are left empty rather than fabricated.
 setups = setup_order(metrics)
-for event in CHOMP_TIME_EVENTS:
-    ev = per_run[per_run["event"] == event]
-    if ev.empty:
-        print(f"[skip] no '{event}' samples found")
-        continue
-    fig, ax = plt.subplots(figsize=(max(7.0, 1.8 * len(setups)), 6.0))
-    box_w = 0.34
-    labels = []
-    for i, (fleet, scenario) in enumerate(setups):
-        counts = []
-        for j, algo in enumerate(ALGO_ORDER):
-            vals = ev[
-                (ev["algo"] == algo) & (ev["fleet"] == fleet) & (ev["scenario"] == scenario)
-            ]["cycle_time_mean"].to_numpy()
-            counts.append((ALGO_SHORT[algo], int(vals.size)))
-            if vals.size == 0:
-                continue
-            pos = i + (j - 0.5) * box_w
-            ax.boxplot(
-                vals,
-                positions=[pos],
-                widths=box_w * 0.92,
-                patch_artist=True,
-                showfliers=False,
-                boxprops=dict(facecolor=ALGO_COLOR[algo], alpha=0.55, edgecolor=ALGO_COLOR[algo]),
-                medianprops=dict(color="black"),
-                whiskerprops=dict(color=ALGO_COLOR[algo]),
-                capprops=dict(color=ALGO_COLOR[algo]),
-            )
-            rng = np.random.default_rng(2000 + 37 * i + j)  # deterministic jitter
-            jitter = rng.uniform(-0.05, 0.05, size=vals.size)
-            ax.scatter(
-                pos + jitter, vals, s=22, color=ALGO_COLOR[algo],
-                edgecolor="black", linewidth=0.4, zorder=3,
-            )
-        labels.append(
-            f"{fleet} {scenario}\n(" + ", ".join(f"{a}: {k}" for a, k in counts if k > 0) + ")"
+columns = ["batch_full", "rolling_full", "rolling_partial"]
+x = np.arange(len(setups) * 3, dtype=float)
+fig, ax = plt.subplots(figsize=(max(12.0, 2.1 * len(setups)), 6.5))
+bar_width = 0.78
+x_labels = []
+for i, (fleet, scenario) in enumerate(setups):
+    x_labels.extend([f"{fleet} {scenario}\nbatch", f"{fleet} {scenario}\nroll. full", f"{fleet} {scenario}\nroll. partial"])
+    for j, measurement in enumerate(columns):
+        g = per_run[(per_run["fleet"] == fleet) & (per_run["scenario"] == scenario) & (per_run["measurement"] == measurement)]
+        if g.empty:
+            continue
+        mean, half = ci95(g["cycle_time_mean"])
+        err = 0.0 if np.isnan(half) else half
+        xpos = i * 3 + j
+        ax.bar(
+            xpos,
+            mean,
+            width=bar_width,
+            color=EVENT_COLORS[measurement],
+            alpha=0.88,
+            yerr=err,
+            capsize=3,
+            error_kw={"ecolor": "black", "lw": 1.1},
         )
-    ax.set_xticks(range(len(setups)))
-    ax.set_xticklabels(labels)
-    ax.set_ylabel("Computation time per cycle [s]")
-    ax.set_title(
-        f"Per-cycle computation time: {event} ({CHOMP_EVENT_LABEL[event]})\n"
-        "(boxes: per-run mean cycle time across runs; points: individual runs)"
-    )
-    ax.grid(True, axis="y", alpha=0.3)
-    handles = [
-        Patch(facecolor=ALGO_COLOR[a], alpha=0.55, edgecolor=ALGO_COLOR[a], label=ALGO_LONG[a])
-        for a in ALGO_ORDER
-    ]
-    ax.legend(handles=handles, loc="best")
-    fig.tight_layout()
-    tag = event.replace("CHOMP_TIME_", "").lower()
-    out_png = OUT_DIR / f"computation_time_{tag}.png"
-    fig.savefig(out_png, dpi=200, bbox_inches="tight")
-    plt.close(fig)
-    print(f"saved {out_png}")
+        sd = g["cycle_time_mean"].std(ddof=1)
+        annotation = f"{mean:.4g}"
+        if pd.notna(sd):
+            annotation += f"\n±{sd:.2g}"
+        annotation += f"\n(n={len(g)})"
+        ax.annotate(
+            annotation,
+            (xpos, mean + err),
+            xytext=(0, 4),
+            textcoords="offset points",
+            ha="center",
+            va="bottom",
+            fontsize=7.5,
+        )
+
+# Add visual separators between setups.
+for i in range(1, len(setups)):
+    ax.axvline(i * 3 - 0.5, color="gray", linewidth=0.7, alpha=0.5)
+
+unit = "s" if TIME_UNIT_SCALE == 1.0 else "ms"
+ax.set_xticks(x)
+ax.set_xticklabels(x_labels, rotation=35, ha="right")
+ax.set_ylabel(f"Mean timing per update/cycle [{unit}]")
+ax.set_title(
+    "Computation time: batch full solve vs rolling full replan vs rolling partial update\n"
+    "(bars: mean across runs; error bars: 95% CI; annotations: mean ± standard deviation, n)"
+)
+ax.grid(True, axis="y", alpha=0.3)
+handles = [
+    Patch(facecolor=EVENT_COLORS[m], alpha=0.88, label=EVENT_LABELS[m])
+    for m in columns
+]
+ax.legend(handles=handles, loc="best")
+fig.tight_layout()
+out_png = OUT_DIR / "computation_time_per_cycle.png"
+fig.savefig(out_png, dpi=200, bbox_inches="tight")
+plt.close(fig)
+print(f"saved {out_png}")
+print(f"batch full event: {BATCH_FULL_TIME_EVENT}")
+print(f"rolling full event: {ROLLING_FULL_TIME_EVENT}")
+print(f"rolling partial event: {PARTIAL_TIME_EVENT}")

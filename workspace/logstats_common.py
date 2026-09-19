@@ -1,23 +1,14 @@
 """Shared run-discovery and statistics utilities for the reviewer-response figures.
 
-Log format (identical columns in both file kinds):
+Expected log layout (relative to the directory the scripts are run from):
 
-    timestamp,run_id,task_id,robot_id,event,status,allocation_cost,duration,path,collision_flag,message
+    logs/<algorithm>/<fleet>/<scenario>/*.csv
 
-Metrics logs (<algo>_metrics_*.csv) contain events:
-    MIN_DISTANCE        per robot, distance [m] in `allocation_cost`
-    MIN_DISTANCE_AVG    fleet-level average
-    CHOMP_TIME_FULL      cold-start full solve, wall time [s] in `duration`;
-                        iterations / iterations_executed / round_trip in `message`
-    CHOMP_TIME_PARTIAL  warm-start partial update, same layout
+with <algorithm> in {multi_chomp, rolling_chomp}, <fleet> in {r2, r4, r6},
+<scenario> in {dynamic, grouped, mixed, random}, and file names of the form
 
-Task allocation logs (task_allocation_log_*.csv) contain events:
-    ASSIGNED, COMPLETED. COMPLETED rows carry the task execution time in
-    `duration` and `collision_flag` (1 = collision occurred during execution).
-
-Directory layout: logs/<algorithm>/<fleet>/<scenario>/*.csv with
-<algorithm> in {multi_chomp, rolling_chomp}, <fleet> in {r2, r4, r6},
-<scenario> in {dynamic, grouped, mixed, random}.
+    multi_chomp_metrics_original_t15_s15_original_coordinator_20260916_085832.csv
+    task_allocation_log_ours_t15_s42_multi_chomp_scip_ours_20260918_135848.csv
 """
 from __future__ import annotations
 
@@ -36,13 +27,7 @@ LOGS_DIR = Path("logs")
 OUT_DIR = Path("output")
 
 SAFETY_DISTANCE = 0.4   # m, inter-robot safety threshold
-DEADLINE_SEC = 300.0    # s, mission deadline for the completed-tasks metric
-
-# How elapsed time is computed from the raw timestamps:
-#   "file_start" : elapsed = timestamp - first event in the file
-#                  (behavior of the original t15_s12_completed_tasks_over_time.py)
-#   "mission"    : timestamps are already mission time (t = 0 at simulation start)
-ELAPSED_ORIGIN = "file_start"
+DEADLINE_SEC = 300.0    # s, mission deadline
 
 ALGO_ORDER = ["multi_chomp", "rolling_chomp"]
 ALGO_LONG = {
@@ -54,16 +39,15 @@ ALGO_COLOR = {"multi_chomp": "#E69F00", "rolling_chomp": "#0072B2"}
 
 FLEET_ORDER = ["r2", "r4", "r6"]
 FLEET_COLOR = {"r2": "#009E73", "r4": "#D55E00", "r6": "#CC79A7"}
-SCENARIO_ORDER = ["dynamic", "grouped", "mixed", "random"]
+SCENARIO_ORDER = [ "grouped", "mixed", "random", "dynamic"]
 
 METRICS_KINDS = ("multi_chomp_metrics", "rolling_chomp_metrics")
 ALLOC_KIND = "task_allocation_log"
 
-CHOMP_TIME_EVENTS = ("CHOMP_TIME_FULL", "CHOMP_TIME_PARTIAL")
-CHOMP_EVENT_LABEL = {
-    "CHOMP_TIME_FULL": "cold-start full solve",
-    "CHOMP_TIME_PARTIAL": "warm-start partial update",
-}
+# Event-name fragments used to auto-detect the per-cycle computation-time event.
+TIME_EVENT_PATTERNS = (
+    "solve", "cycle", "plan", "optim", "chomp", "comput", "duration", "iteration", "time",
+)
 
 _FILENAME_RE = re.compile(
     r"^(?P<kind>multi_chomp_metrics|rolling_chomp_metrics|task_allocation_log)"
@@ -142,23 +126,6 @@ def setup_order(runs: list[Run]) -> list[tuple[str, str]]:
     ]
 
 
-def _elapsed(ts: np.ndarray, t0: float) -> np.ndarray:
-    ts = np.asarray(ts, dtype=float)
-    return ts if ELAPSED_ORIGIN == "mission" else ts - t0
-
-
-def parse_message(message) -> dict:
-    """Parse 'key=value;key=value;...' log messages into a dict."""
-    if not isinstance(message, str):
-        return {}
-    out: dict[str, str] = {}
-    for part in message.split(";"):
-        if "=" in part:
-            k, v = part.split("=", 1)
-            out[k.strip()] = v.strip()
-    return out
-
-
 # --------------------------------------------------------------------------- #
 # Safety / inter-robot distance statistics
 # --------------------------------------------------------------------------- #
@@ -180,10 +147,7 @@ def fleet_min_distance(run: Run) -> pd.DataFrame | None:
     t0 = sub["timestamp"].min()
     grouped = sub.groupby("timestamp")["allocation_cost"].min().sort_index()
     return pd.DataFrame(
-        {
-            "elapsed_sec": _elapsed(grouped.index.to_numpy(), t0),
-            "min_distance": grouped.to_numpy(),
-        }
+        {"elapsed_sec": grouped.index.to_numpy() - t0, "min_distance": grouped.to_numpy()}
     )
 
 
@@ -216,7 +180,7 @@ def collect_safety_per_run(runs: list[Run]) -> pd.DataFrame:
 
 
 # --------------------------------------------------------------------------- #
-# Task-completion statistics (task allocation logs)
+# Task-completion statistics
 # --------------------------------------------------------------------------- #
 def completed_series(run: Run) -> tuple[np.ndarray, np.ndarray] | None:
     """(elapsed_sec, cumulative completed task count) for one run."""
@@ -232,7 +196,7 @@ def completed_series(run: Run) -> tuple[np.ndarray, np.ndarray] | None:
         (df["event"] == "COMPLETED")
         & (df["task_id"].astype(str).str.startswith("task_"))
     ].sort_values("timestamp")
-    elapsed = _elapsed(comp["timestamp"].to_numpy(), t0)
+    elapsed = comp["timestamp"].to_numpy() - t0
     counts = np.arange(1, len(comp) + 1)
     return elapsed, counts
 
@@ -245,7 +209,7 @@ def completed_curve(elapsed: np.ndarray, counts: np.ndarray, grid: np.ndarray) -
 
 
 def collect_completion_per_run(runs: list[Run]) -> pd.DataFrame:
-    """One row per run with task-completion, collision and duration statistics."""
+    """One row per run with task-completion statistics (no collision fields)."""
     rows = []
     for r in runs:
         ec = completed_series(r)
@@ -253,11 +217,6 @@ def collect_completion_per_run(runs: list[Run]) -> pd.DataFrame:
             continue
         elapsed, counts = ec
         at_deadline = int(completed_curve(elapsed, counts, np.array([DEADLINE_SEC]))[0])
-        df = pd.read_csv(r.path)
-        df["timestamp"] = pd.to_numeric(df["timestamp"], errors="coerce")
-        comp = df[(df["event"] == "COMPLETED") & (df["task_id"].astype(str).str.startswith("task_"))]
-        flags = pd.to_numeric(comp.get("collision_flag"), errors="coerce").fillna(0).to_numpy()
-        durations = pd.to_numeric(comp.get("duration"), errors="coerce")
         rows.append(
             {
                 "algo": r.algo,
@@ -267,11 +226,59 @@ def collect_completion_per_run(runs: list[Run]) -> pd.DataFrame:
                 "run_ts": r.run_ts,
                 "completed_at_deadline": at_deadline,
                 "completed_total": int(len(counts)),
-                "n_assigned": int((df["event"] == "ASSIGNED").sum()),
-                "collision_tasks": int((flags > 0).sum()),
-                "collision_rate_pct": float(100.0 * (flags > 0).mean()) if len(flags) else 0.0,
-                "mean_task_duration_sec": float(durations.mean()) if durations.notna().any() else float("nan"),
                 "makespan_sec": float(elapsed[-1]) if len(elapsed) else np.nan,
+            }
+        )
+    if not rows:
+        raise SystemExit("No COMPLETED task events found in the allocation logs.")
+    return pd.DataFrame(rows)
+
+
+def collect_completion_with_collisions_per_run(runs: list[Run]) -> pd.DataFrame:
+    """One row per run with task-completion and collision statistics.
+
+    Requires a `collision_flag` column (0/1 or boolean) in the allocation CSVs.
+    """
+    rows = []
+    for r in runs:
+        df = pd.read_csv(r.path)
+        if "event" not in df.columns or "timestamp" not in df.columns or "task_id" not in df.columns:
+            continue
+        df["timestamp"] = pd.to_numeric(df["timestamp"], errors="coerce")
+        df = df.dropna(subset=["timestamp"])
+        if df.empty:
+            continue
+        t0 = df["timestamp"].min()
+        comp = df[
+            (df["event"] == "COMPLETED")
+            & (df["task_id"].astype(str).str.startswith("task_"))
+        ].copy()
+        if comp.empty:
+            continue
+        elapsed = comp["timestamp"].to_numpy() - t0
+        counts = np.arange(1, len(comp) + 1)
+        at_deadline = int(completed_curve(elapsed, counts, np.array([DEADLINE_SEC]))[0])
+
+        if "collision_flag" in comp.columns:
+            coll = pd.to_numeric(comp["collision_flag"], errors="coerce").fillna(0).astype(int)
+            collision_tasks = int(coll.sum())
+            collision_rate_pct = 100.0 * collision_tasks / max(1, len(comp))
+        else:
+            collision_tasks = 0
+            collision_rate_pct = 0.0
+
+        rows.append(
+            {
+                "algo": r.algo,
+                "fleet": r.fleet,
+                "scenario": r.scenario,
+                "seed": r.seed,
+                "run_ts": r.run_ts,
+                "completed_at_deadline": at_deadline,
+                "completed_total": int(len(comp)),
+                "makespan_sec": float(elapsed[-1]) if len(elapsed) else np.nan,
+                "collision_tasks": collision_tasks,
+                "collision_rate_pct": collision_rate_pct,
             }
         )
     if not rows:
@@ -298,42 +305,77 @@ def ci95(values) -> tuple[float, float]:
 
 
 # --------------------------------------------------------------------------- #
-# CHOMP computation-time statistics (metrics logs)
+# Computation-time event resolution
 # --------------------------------------------------------------------------- #
-def chomp_time_samples(run: Run, event: str) -> pd.DataFrame:
-    """Per-cycle CHOMP timing samples of one run for one timing event.
+def resolve_time_event(runs: list[Run], time_event: str | None = None, max_files: int = 6) -> str:
+    """Resolve the metrics-log event that carries per-cycle computation time.
 
-    Columns: elapsed_sec, cycle_time, iterations, iterations_executed,
-    round_trip. `cycle_time` is the wall-clock solve time [s] (`duration`
-    column); iteration counts come from the `message` field.
+    If `time_event` is given it is validated against the logs; otherwise the
+    single event whose name matches TIME_EVENT_PATTERNS is auto-detected.
     """
-    cols = ["elapsed_sec", "cycle_time", "iterations", "iterations_executed", "round_trip"]
+    metrics = [r for r in runs if r.kind in METRICS_KINDS][:max_files]
+    if not metrics:
+        raise SystemExit("No metrics runs found.")
+    events: set[str] = set()
+    for r in metrics:
+        df = pd.read_csv(r.path, usecols=["event"])
+        events.update(str(e) for e in df["event"].dropna().unique())
+    if time_event is not None:
+        if time_event not in events:
+            raise SystemExit(
+                f"Configured TIME_EVENT '{time_event}' not found. Available events:\n  "
+                + "\n  ".join(sorted(events))
+            )
+        return time_event
+    matches = sorted(e for e in events if any(p in e.lower() for p in TIME_EVENT_PATTERNS))
+    if len(matches) == 1:
+        print(f"[time event] auto-detected '{matches[0]}'")
+        return matches[0]
+    print("[time event] events present in metrics logs:")
+    for e in sorted(events):
+        print(f"  {e}")
+    if not matches:
+        raise SystemExit(
+            "No timing-related event found. Set TIME_EVENT at the top of the script to "
+            "the event that logs per-cycle computation time."
+        )
+    raise SystemExit(
+        "Multiple timing-related events found:\n  "
+        + "\n  ".join(matches)
+        + "\nSet TIME_EVENT at the top of the script to the correct one."
+    )
+
+
+def time_event_samples(run: Run, event: str, value_column: str | None = None) -> pd.DataFrame:
+    """Per-cycle timing samples of one run: columns elapsed_sec, cycle_time.
+
+    The numeric column holding the timing value is auto-detected per event if
+    `value_column` is None (ties resolved in favour of `allocation_cost`, the
+    generic value column used by all loggers).
+    """
     df = pd.read_csv(run.path)
-    if "event" not in df.columns:
-        return pd.DataFrame(columns=cols)
     sub = df[df["event"] == event]
-    if sub.empty or "timestamp" not in sub.columns or "duration" not in sub.columns:
-        return pd.DataFrame(columns=cols)
-    ts_all = pd.to_numeric(df["timestamp"], errors="coerce")
-    t0 = ts_all.min()
-    ts = pd.to_numeric(sub["timestamp"], errors="coerce")
-    dur = pd.to_numeric(sub["duration"], errors="coerce")
-    ok = dur.notna() & ts.notna() & (dur > 0)
-    sub = sub.loc[ok]
-    if sub.empty:
-        return pd.DataFrame(columns=cols)
-    iters, iters_exec, rt = [], [], []
-    for msg in sub["message"]:
-        kv = parse_message(msg)
-        iters.append(kv.get("iterations"))
-        iters_exec.append(kv.get("iterations_executed"))
-        rt.append(kv.get("round_trip"))
+    if sub.empty or "timestamp" not in sub.columns:
+        return pd.DataFrame({"elapsed_sec": [], "cycle_time": []})
+    if value_column is None or value_column not in sub.columns:
+        best_col, best_n = None, -1.0
+        for col in sub.columns:
+            if col == "timestamp":
+                continue
+            n = float(pd.to_numeric(sub[col], errors="coerce").notna().sum())
+            if col == "allocation_cost":
+                n += 0.5  # tie-break: generic value column used throughout the logs
+            if n > best_n:
+                best_col, best_n = col, n
+        value_column = best_col
+    if value_column is None:
+        return pd.DataFrame({"elapsed_sec": [], "cycle_time": []})
+    ts = pd.to_numeric(sub["timestamp"], errors="coerce").reset_index(drop=True)
+    vals = pd.to_numeric(sub[value_column], errors="coerce").reset_index(drop=True)
+    ok = vals.notna() & ts.notna() & (vals > 0)
     return pd.DataFrame(
         {
-            "elapsed_sec": _elapsed(ts[ok].to_numpy(), t0),
-            "cycle_time": dur[ok].to_numpy(),
-            "iterations": pd.to_numeric(pd.Series(iters, dtype=object), errors="coerce").to_numpy(),
-            "iterations_executed": pd.to_numeric(pd.Series(iters_exec, dtype=object), errors="coerce").to_numpy(),
-            "round_trip": pd.to_numeric(pd.Series(rt, dtype=object), errors="coerce").to_numpy(),
+            "elapsed_sec": (ts - ts.min())[ok].to_numpy(),
+            "cycle_time": vals[ok].to_numpy(),
         }
     )
