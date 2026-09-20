@@ -34,7 +34,7 @@ ALGO_LONG = {
     "multi_chomp": "Batch multi-CHOMP (baseline)",
     "rolling_chomp": "Rolling CHOMP (ours)",
 }
-ALGO_SHORT = {"multi_chomp": "original", "rolling_chomp": "ours"}
+ALGO_SHORT = {"multi_chomp": "multi_chomp", "rolling_chomp": "rolling_chomp"}
 ALGO_COLOR = {"multi_chomp": "#E69F00", "rolling_chomp": "#0072B2"}
 
 FLEET_ORDER = ["r2", "r4", "r6"]

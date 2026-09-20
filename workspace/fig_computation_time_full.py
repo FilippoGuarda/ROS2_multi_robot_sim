@@ -50,6 +50,16 @@ SCENARIO_COLORS = {
     "dynamic": "#56B4E9",
 }
 
+plt.rcParams.update({
+    "font.size": 18,
+    "axes.titlesize": 18,
+    "axes.labelsize": 18,
+    "xtick.labelsize": 12,
+    "ytick.labelsize": 12,
+    "legend.fontsize": 18,
+    "figure.titlesize": 18,
+})
+
 
 def available_events(metrics):
     events = set()
@@ -171,7 +181,7 @@ def plot_measurements(data, measurements, title, output_name):
     ax.legend(handles=scenario_handles + measurement_handles, loc="best", ncol=2, fontsize=12)
     fig.tight_layout()
     out_path = OUT_DIR / output_name
-    fig.savefig(out_path, dpi=200, bbox_inches="tight")
+    fig.savefig(out_path, dpi=600, bbox_inches="tight")
     plt.close(fig)
     print(f"saved {out_path}")
 

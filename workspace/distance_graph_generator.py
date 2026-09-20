@@ -93,5 +93,5 @@ axes[2].grid(True, alpha=0.3)
 axes[2].legend()
 
 fig.suptitle("Minimum-distance comparison (elapsed sec)")
-fig.savefig(chart_path, dpi=200, bbox_inches="tight")
+fig.savefig(chart_path, dpi=600, bbox_inches="tight")
 plt.close(fig)

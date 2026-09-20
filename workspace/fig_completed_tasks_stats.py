@@ -16,12 +16,12 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
 plt.rcParams.update({
-    "font.size": 14,
-    "axes.titlesize": 16,
-    "axes.labelsize": 14,
+    "font.size": 18,
+    "axes.titlesize": 18,
+    "axes.labelsize": 18,
     "xtick.labelsize": 12,
     "ytick.labelsize": 12,
-    "legend.fontsize": 12,
+    "legend.fontsize": 18,
     "figure.titlesize": 18,
 })
 
@@ -160,6 +160,6 @@ ax.legend(handles=handles, loc="best")
 
 fig.tight_layout()
 out_png = OUT_DIR / "completed_tasks_stats.png"
-fig.savefig(out_png, dpi=200, bbox_inches="tight")
+fig.savefig(out_png, dpi=600, bbox_inches="tight")
 plt.close(fig)
 print(f"saved {out_png}")

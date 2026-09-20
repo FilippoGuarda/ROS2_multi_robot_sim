@@ -1,0 +1,1553 @@
+%  LaTeX support: latex@mdpi.com 
+%  For support, please attach all files needed for compiling as well as the log file, and specify your operating system, LaTeX version, and LaTeX editor.
+
+%=================================================================
+
+\documentclass[robotics,article,submit,pdftex,moreauthors]{Definitions/mdpi} 
+\usepackage{algorithm}% http://ctan.org/pkg/algorithms
+\usepackage[noend]{algpseudocode}
+%\documentclass[preprints,article,submit,pdftex,moreauthors]{Definitions/mdpi} 
+% For posting an early version of this manuscript as a preprint, you may use "preprints" as the journal. Changing "submit" to "accept" before posting will remove line numbers.
+
+% Below journals will use APA reference format:
+% admsci, aieduc, behavsci, businesses, econometrics, economies, education, ejihpe, famsci, games, humans, ijcs, ijfs, jintelligence, journalmedia, jrfm, jsam, languages, peacestud, psycholint, publications, tourismhosp, youth
+
+% Below journals will use Chicago reference format:
+% arts, genealogy, histories, humanities, laws, literature, religions, risks, socsci
+
+%--------------------
+% Class Options:
+%--------------------
+%----------
+% journal
+%----------
+% Choose between the following MDPI journals:
+% accountaudit, acoustics, actuators, addictions, adhesives, admsci, adolescents, aerobiology, aerospace, agriculture, agriengineering, agrochemicals, agronomy, ai, aichem, aieduc, aieng, aimater, aimed, aipa, air, aisens, algorithms, allergies, alloys, amh, analog, analytica, analytics, anatomia, anesthres, animals, antibiotics, antibodies, antioxidants, applbiosci, appliedchem, appliedmath, appliedphys, applmech, applmicrobiol, applnano, applsci, aquacj, architecture, arm, arthropoda, arts, asc, asi, astronautics, astronomy, atmosphere, atoms, audiolres, automation, axioms, bacteria, batteries, bdcc, behavsci, beverages, biochem, bioengineering, biologics, biology, biomass, biomechanics, biomed, biomedicines, biomedinformatics, biomimetics, biomolecules, biophysica, bioresourbioprod, biosensors, biosphere, biotech, birds, blockchains, bloods, blsf, brainsci, breath, buildings, businesses, cancers, carbon, cardio, cardiogenetics, cardiovascmed, catalysts, cells, ceramics, challenges, chemengineering, chemistry, chemosensors, chemproc, children, chips, cimb, civileng, cleantechnol, climate, clinbioenerg, clinpract, clockssleep, cmd, cmtr, coasts, coatings, colloids, colorants, commodities, complexities, complications, compounds, computation, computers, condensedmatter, conservation, constrmater, cosmetics, covid, crops, cryo, cryptography, crystals, csmf, ctn, culture, curroncol, cyber, dairy, data, ddc, dentistry, dermato, dermatopathology, designs, devices, dhi, diabetology, diagnostics, dietetics, digital, disabilities, diseases, diversity, dna, drones, dynamics, earth, ebj, ecm, ecologies, econometrics, economies, edm, education, eesp, ejihpe, electricity, electrochem, electronicmat, electronics, encyclopedia, endocrines, energies, eng, engproc, entomology, entropy, environments, environremediat, epidemiologia, epigenomes, esa, est, famsci, fermentation, fibers, fintech, fire, fishes, fluids, foods, forecasting, forensicsci, forests, fossstud, foundations, fractalfract, fuels, future, futureinternet, futurepharmacol, futurephys, futuretransp, galaxies, games, gases, gastroent, gastrointestdisord, gastronomy, gels, genealogy, genes, geographies, geohazards, geomatics, geometry, geosciences, geotechnics, geriatrics, germs, glacies, grasses, green, greenhealth, gucdd, hardware, hazardousmatters, healthcare, hearts, hemato, hematolrep, hep, heritage, higheredu, highthroughput, histories, horticulturae, hospitals, humanities, humans, hydrobiology, hydrogen, hydrology, hydropower, hygiene, idr, iic, ijcs, ijem, ijerph, ijfs, ijgi, ijmd, ijms, ijns, ijom, ijpb, ijt, ijtm, ijtpp, ime, immuno, informatics, information, infrastructures, inorganics, insects, instruments, inventions, iot, j, jaestheticmed, jal, jcdd, jcm, jcp, jcrm, jcs, jcto, jdad, jdb, jdream, jemr, jeta, jfb, jfmk, jgbg, jgg, jimaging, jintelligence, jlpea, jmahp, jmmp, jmms, jmp, jmse, jne, jnt, jof, joi, joitmc, joma, jop, joptm, jor, journalmedia, jox, jpbi, jphytomed, jpm, jrfm, jsam, jsan, jtaer, jvd, jzbg, kidneydial, kinasesphosphatases, knowledge, labmed, laboratories, lae, land, languages, laws, life, lights, limnolrev, lipidology, liquids, literature, livers, logics, logistics, lubricants, lymphatics, machines, macromol, magnetism, magnetochemistry, make, marinedrugs, materials, materproc, mathematics, mca, measurements, medicina, medicines, medsci, membranes, merits, metabolites, metals, meteorology, methane, metrics, metrology, micro, microarrays, microbiolres, microelectronics, micromachines, microorganisms, microplastics, microwave, minerals, mining, mmphys, modelling, molbank, molecules, mps, msf, mti, multimedia, muscles, nanoenergyadv, nanomanufacturing, nanomaterials, ncrna, ndt, network, neuroglia, neuroimaging, neurolint, neurosci, nitrogen, notspecified, nursrep, nutraceuticals, nutrients, obesities, occuphealth, oceans, ohbm, onco, optics, oral, organics, organoids, osteology, oxygen, pandemics, parasites, parasitologia, particles, pathogens, pathophysiology, peacestud, pediatrrep, pets, pharmaceuticals, pharmaceutics, pharmacoepidemiology, pharmacy, philosophies, photochem, photonics, phycology, physchem, physics, physiologia, plants, plasma, platforms, pollutants, polymers, polysaccharides, populations, poultry, powders, precipitation, precisoncol, preprints, proceedings, processes, prosthesis, proteomes, psf, psychiatryint, psychoactives, psycholint, publications, purification, quantumrep, quaternary, qubs, radiation, rdt, reactions, realestate, receptors, recycling, regeneration, religions, remotesensing, reports, reprodmed, resources, rheumato, risks, rjpm, robotics, rsee, ruminants, safety, sci, scipharm, sclerosis, seeds, sensors, separations, sexes, shi, signals, sinusitis, siuj, skins, smartcities, sna, societies, socsci, software, soilsystems, solar, solids, spectroscj, sports, standards, stats, std, stratsediment, stresses, surfaces, surgeries, suschem, sustainability, symmetry, synbio, systems, tae, targets, taxonomy, technologies, telecom, test, textiles, thalassrep, therapeutics, thermo, timespace, tomography, tourismhosp, toxics, toxins, tph, transplantology, transportation, traumacare, traumas, tri, tropicalmed, universe, urbansci, uro, vaccines, vehicles, venereology, vetsci, vibration, virtualworlds, viruses, vision, waste, water, welding, wem, wevj, wild, wind, women, world, youth, zoonoticdis
+
+%---------
+% article
+%---------
+% The default type of manuscript is "article", but can be replaced by: 
+% abstract, addendum, article, benchmark, book, bookreview, briefcommunication, briefreport, casereport, changes, clinicopathologicalchallenge, comment, commentary, communication, conceptpaper, conferenceproceedings, correction, conferencereport, creative, datadescriptor, discussion, entry, expressionofconcern, extendedabstract, editorial, essay, erratum, fieldguide, hypothesis, interestingimages, letter, meetingreport, monograph, newbookreceived, obituary, opinion, proceedingpaper, projectreport, reply, retraction, review, perspective, protocol, shortnote, studyprotocol, supfile, systematicreview, technicalnote, viewpoint, guidelines, registeredreport, tutorial,  giantsinurology, urologyaroundtheworld
+% supfile = supplementary materials
+
+%----------
+% submit
+%----------
+% The class option "submit" will be changed to "accept" by the Editorial Office when the paper is accepted. This will only make changes to the frontpage (e.g., the logo of the journal will get visible), the headings, and the copyright information. Also, line numbering will be removed. Journal info and pagination for accepted papers will also be assigned by the Editorial Office.
+
+%------------------
+% moreauthors
+%------------------
+% If there is only one author the class option oneauthor should be used. Otherwise use the class option moreauthors.
+
+%---------
+% pdftex
+%---------
+% The option pdftex is for use with pdfLaTeX. Remove "pdftex" for (1) compiling with LaTeX & dvi2pdf (if eps figures are used) or for (2) compiling with XeLaTeX.
+
+%=================================================================
+% MDPI internal commands - do not modify
+\firstpage{1} 
+\makeatletter 
+\setcounter{page}{\@firstpage} 
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+%\externaleditor{Firstname Lastname} % More than 1 editor, please add `` and '' before the last editor name
+\datereceived{ } 
+\daterevised{ } % Comment out if no revised date
+\dateaccepted{ } 
+\datepublished{ } 
+%\datecorrected{} % For corrected papers: "Corrected: XXX" date in the original paper.
+%\dateretracted{} % For retracted papers: "Retracted: XXX" date in the original paper.
+%\doinum{} % Used for some special journals, like molbank
+%\pdfoutput=1 % Uncommented for upload to arXiv.org
+%\CorrStatement{yes}  % For updates
+%\longauthorlist{yes} % For many authors that exceed the left citation part
+%\IsAssociation{yes} % For association journals
+
+%=================================================================
+% Add packages and commands here. The following packages are loaded in our class file: fontenc, inputenc, calc, indentfirst, fancyhdr, graphicx, epstopdf, lastpage, ifthen, float, amsmath, amssymb, lineno, setspace, enumitem, mathpazo, booktabs, titlesec, etoolbox, tabto, xcolor, colortbl, soul, multirow, microtype, tikz, totcount, changepage, attrib, upgreek, array, tabularx, pbox, ragged2e, tocloft, marginnote, marginfix, enotez, amsthm, natbib, hyperref, cleveref, scrextend, url, geometry, newfloat, caption, draftwatermark, seqsplit
+% cleveref: load \crefname definitions after \begin{document}
+
+%=================================================================
+% Please use the following mathematics environments: Theorem, Lemma, Corollary, Proposition, Characterization, Property, Problem, Example, ExamplesandDefinitions, Hypothesis, Remark, Definition, Notation, Assumption
+%% For proofs, please use the proof environment (the amsthm package is loaded by the MDPI class).
+
+%=================================================================
+% Full title of the paper (Capitalized)
+\Title{ROTOTILLER: Rolling Optimization of Tasks and Online Trajectories
+for Integrated Multi-Robot Task Allocation and Fleet Navigation}
+
+% Author Orchid ID: enter ID or remove command
+\newcommand{\orcidauthorA}{0009-0004-2852-1964} % Add \orcidA{} behind the author's name
+\newcommand{\orcidauthorB}{0000-0001-9457-4643} % Add \orcidB{} behind the author's name
+
+% Authors, for the paper (add full first names)
+\Author{Filippo Guarda $^{1}$\orcidA{}*, Gianluca Palli $^{2}$\orcidB{} }
+
+%\longauthorlist{yes}
+
+% MDPI internal command: Authors, for metadata in PDF
+\AuthorNames{Filippo Guarda, Gianluca Palli}
+
+%\longauthorlist{yes}
+
+% Affiliations / Addresses (Add [1] after \address if there is only one affiliation.)
+\address[1]{%
+$^{1, 2}$ \quad DEI - Department of Electrical, Electronic and Information Engineering, University of Bologna,  Viale Risorgimento 2, 40136 Bologna, Italy.}
+
+% Contact information of the corresponding author
+\corres{Correspondence: filippo.guarda2@unibo.it}
+
+% Current address and/or shared authorship
+%\firstnote{Current address: Affiliation.}  
+% Current address should not be the same as any items in the Affiliation section.
+
+%\secondnote{These authors contributed equally to this work.}
+% The commands \thirdnote{} till \eighthnote{} are available for further notes.
+
+%\simplesumm{} % Simple summary
+
+%\conference{} % An extended version of a conference paper
+
+% Abstract (Do not insert blank lines, i.e. \\) 
+\abstract{This paper presents ROTOTILLER, an extension of the extended-SPADES framework for integrated task allocation and fleet navigation in dynamic logistics environments.
+The approach preserves the coupling between multi-robot task assignment and CHOMP-based motion planning while introducing rolling-CHOMP, a fleet-level rolling-window optimizer that incrementally updates trajectories in response to new tasks, disturbances, and map changes.
+For task allocation, ROTOTILLER estimates robot–station and station–station travel costs as weighted shortest paths on a BFS-MAS topological graph extracted from a SLAM-derived occupancy map, rather than through repeated search on the high-resolution metric map. In a hospital-like benchmark, this topological cost space reduced average path-computation time from 298.3 ms to 2.08 ms per query (a 143× speedup) at the cost of a moderate increase in estimated path length.
+In Gazebo simulations with fleets of up to six differential-drive robots, rolling-CHOMP reduced average task completion time by roughly one third relative to batch multi-CHOMP across three task-distribution scenarios, while maintaining comparable inter-robot clearance.
+The system is implemented in ROS 2 and released as an open-source package with reproducible benchmarks.}
+
+% Keywords
+\keyword{multi-robot task allocation; integrated task and motion
+planning; CHOMP; rolling-horizon optimization; topological mapping;
+multi-robot coordination; collision avoidance; ROS~2; logistics
+robotics} 
+
+% The fields PACS, MSC, and JEL may be left empty or commented out if not applicable
+%\PACS{J0101}
+%\MSC{}
+%\JEL{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Diversity
+%\LSID{\url{http://}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Applied Sciences
+%\featuredapplication{Authors are encouraged to provide a concise description of the specific application or a potential application of the work. This section is not mandatory.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Data
+%\dataset{DOI number or link to the deposited data set if the data set is published separately. If the data set shall be published as a supplement to this paper, this field will be filled by the journal editors. In this case, please submit the data set as a supplement.}
+%\datasetlicense{License under which the data set is made available (CC0, CC-BY, CC-BY-SA, CC-BY-NC, etc.)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal BioTech, Fishes, Neuroimaging and Toxins
+%\keycontribution{The breakthroughs or highlights of the manuscript. Authors can write one or two sentences to describe the most important part of the paper.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Encyclopedia
+%\encyclopediadef{For entry manuscripts only: please provide a brief overview of the entry title instead of an abstract.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Different journals have different requirements. Please check the specific journal guidelines in the "Instructions for Authors" on the journal's official website.
+%\addhighlights{yes}
+%\renewcommand{\addhighlights}{%
+%
+%\noindent The goal is to increase the discoverability and readability of the article via search engines and other scholars. Highlights should not be a copy of the abstract, but a simple text allowing the reader to quickly and simplified find out what the article is about and what can be cited from it. Each of these parts should be devoted up to 2~bullet points.\vspace{3pt}\\
+%\textbf{What are the main findings?}
+% \begin{itemize}[labelsep=2.5mm,topsep=-3pt]
+% \item First bullet.
+% \item Second bullet.
+% \end{itemize}\vspace{3pt}
+%\textbf{What are the implications of the main findings?}
+% \begin{itemize}[labelsep=2.5mm,topsep=-3pt]
+% \item First bullet.
+% \item Second bullet.
+% \end{itemize}
+%}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Introduction}
+
+Multi-robot systems are increasingly used in structured indoor environments such as warehouses, hospitals, laboratories, container terminals, and service facilities, where several mobile robots must execute transport or delivery tasks in a shared space. These applications require more than computing a collision-free path for each robot independently. A fleet coordinator must also decide which robot should execute each task, in which order the tasks should be visited, and how the resulting paths should be adapted when robots interact in narrow corridors, intersections, or cluttered regions. This joint problem is commonly studied through Multi-Robot Task Allocation (MRTA), Multi-Robot Path Planning (MRPP), Multi-Agent Path Finding (MAPF), and, more recently, Integrated Task Allocation and Path Planning (ITAPP) formulations \citep{gerkey_formal_2004, stern_multi-agent_2019, antonyshyn_multiple_2023}. The importance of this integration has been highlighted in recent work on extended-SPADES, where task allocation and trajectory planning are treated within a single framework for dynamic environments \citep{david_simultaneous_2025}.
+
+A central difficulty is that task allocation and motion planning are strongly coupled. If tasks are assigned using only simple distance estimates, the allocation may ignore the actual navigability of the environment, the presence of bottlenecks, or the future interactions between robots. Conversely, if each robot plans locally after receiving its tasks, the fleet may suffer from path conflicts, congestion, or deadlocks. Centralized approaches can reason about the fleet as a whole and can preserve global objectives such as makespan minimization or workload balancing, but they often become computationally expensive as the number of robots and tasks increases \citep{lavalle_planning_2006, turpin_goal_2014}. Decentralized approaches are usually faster and more reactive, but they may produce suboptimal global behavior because each robot has only partial information or resolves conflicts locally \citep{van_den_berg_prioritized_2005}.
+
+The extended-SPADES framework addresses this issue by combining a centralized task planner with a trajectory adaptation layer based on multi-CHOMP. It generalizes the original SPADES formulation, which used the Hungarian algorithm for one-to-one robot--task assignment, to a more practical one-to-many task allocation setting where the number of tasks can be much larger than the number of robots \citep{david_task_2016, kuhn_hungarian_1955, david_simultaneous_2025}. In this formulation, tasks are grouped and ordered for each robot, and the objective is to minimize the maximum cost assigned to the slowest robot. This min--max objective is relevant for logistics applications because it promotes balanced workload distribution and reduces the risk that a single robot becomes overloaded while others remain underused \citep{david_multi-robot_2021, david_simultaneous_2025}. After allocation, multi-CHOMP modifies the planned trajectories to resolve conflicts between robots while attempting to preserve the quality of the original allocation \citep{zucker_chomp_2013}.
+
+Despite these advances, extended-SPADES still presents limitations that motivate further research. In the reference implementation, robot--task and task--task costs are computed using global paths on an occupancy-grid representation, for example with A$^\star$ or E$^\star$ planners \citep{philippsen_smooth_2003, david_simultaneous_2025}. This can become costly when cost matrices must be recomputed frequently in large environments or when tasks arrive online. In addition, multi-CHOMP is mainly used as a path adaptor after task allocation. Although it can resolve many local conflicts, the framework may still suffer from high computational demand, local minima, and reduced completeness in difficult corridor scenarios such as bottlenecks or narrow passages. These observations suggest that a more scalable online framework should reduce the cost of repeated global path evaluation while maintaining continuous fleet-level trajectory coordination.
+
+In this work, we propose ROTOTILLER, Rolling Optimization of Tasks and Online Trajectories Integrating Local Lookahead Extended Routing. ROTOTILLER builds on the extended-SPADES philosophy but revisits both the allocation and trajectory-planning stages. First, instead of computing allocation costs directly on the high-resolution metric map, ROTOTILLER uses a BFS-MAS topological graph extracted from the SLAM-derived occupancy map. Virtual station nodes are inserted into this graph, and robot--station and station--station costs are computed as weighted shortest paths over the compressed representation. This reduces the search space for repeated cost-matrix updates while preserving meaningful navigation distances. Second, ROTOTILLER augments the allocation cost with resource-aware terms, including workload balancing. Third, it introduces rolling-CHOMP, a fleet-level rolling-window extension of multi-CHOMP that continuously updates trajectories from the current robot poses rather than treating CHOMP as an occasional batch post-processor.
+
+The main contributions of this paper are:
+\begin{enumerate}
+\item a cost-space abstraction for online MRTA in which robot--station
+and station--station costs are computed as weighted shortest paths on a
+BFS-MAS topological graph with injected virtual station nodes, reducing
+the cost of repeated cost-matrix updates by two orders of magnitude
+with respect to grid-based A$^\star$;
+\item rolling-CHOMP, a rolling-window extension of multi-CHOMP that
+reuses the previously optimized fleet trajectory, shifts the
+optimization window forward from the current robot poses, and pads the
+new terminal frame with stationary waypoints, thereby converting CHOMP
+from a batch post-processor into an online trajectory maintenance
+mechanism;
+\item an open-source ROS~2 implementation with Gazebo hospital-like
+environments and seeded, reproducible benchmarks comparing metric and
+topological cost computation and batch versus rolling trajectory
+optimization.
+\end{enumerate}
+
+\section{Related Work}
+
+\subsection{Multi-Robot Task Allocation and Integrated Planning}
+
+Multi-Robot Task Allocation concerns the assignment of tasks to robots while considering robot capabilities, task requirements, and optimization objectives such as travel distance, completion time, energy consumption, or workload balance \citep{gerkey_formal_2004, Korsah-2013-122701}. Closely related problems include Multi-Robot Path Planning, which focuses on feasible paths for multiple robots under physical and environmental constraints, and Multi-Agent Path Finding, which studies conflict-free paths for multiple agents in a shared graph or grid abstraction \citep{stern_multi-agent_2019, sharon_conflict-based_2015}. Integrated Task Allocation and Path Planning combines these problems by solving assignment and navigation together, which is especially important in dynamic environments where decoupled solutions can produce infeasible or inefficient motion plans \citep{chen_integrated_2021, antonyshyn_multiple_2023}.
+
+Several solution families have been proposed for integrated task and
+path planning. Mixed-integer linear programming can provide
+high-quality or optimal solutions, but it is often computationally
+demanding for large robot fleets or many tasks
+\citep{umay_integrated_2019, brown_optimal_2020, xu_solving_2024}.
+Heuristic and meta-heuristic methods, including genetic algorithms,
+ant colony optimization, and simulated annealing, can improve
+scalability but typically sacrifice optimality guarantees
+\citep{edison_integrated_2011, liu_integrated_2024, guo_effective_2024,
+xia_multiple_2021}. Market-based and auction-style approaches
+distribute the assignment process among robots and scale well to
+online task arrivals, but generally provide weaker global optimality
+guarantees than centralized schemes
+\citep{sameh_efficient_2009, liu_anytime_2013,
+daniel_decentralized_2017}. Hierarchical and decoupled methods split
+the problem into simpler subproblems, which makes implementation
+easier but can reduce global solution quality
+\citep{lavalle_optimal_1998, silver_cooperative_2005,
+masehian_hierarchical_2010}. Learning-based methods have also been
+explored for dynamic or uncertain settings, but they often require
+large datasets, careful training, and substantial computational
+resources \citep{bae_multi-robot_2019, emam_adaptive_2020,
+xu_deep_2023, vu_deep_2024}.
+Recent warehouse-scale studies confirm the continued relevance of
+integrated formulations in logistics applications
+\citep{fang_coordinated_2024, qiu_integrated_2025}. These trade-offs
+motivate frameworks that preserve the practical efficiency of
+heuristic allocation while keeping motion planning tightly linked to
+the assigned task structure.
+
+\subsection{SPADES and Extended-SPADES}
+
+SPADES introduced an integrated approach in which task assignment is computed before trajectory planning, allowing the assignment stage to use path-based costs rather than purely geometric distances. In its original form, SPADES addressed one-to-one assignment, where the number of robots equals the number of tasks. The assignment was solved using the Hungarian algorithm, and path costs were obtained from a global planner such as E$^\star$ \citep{kuhn_hungarian_1955, philippsen_smooth_2003}. This structure is efficient for linear assignment problems, but it is less suitable for realistic logistics scenarios where a smaller fleet must execute a larger set of tasks.
+
+Extended-SPADES generalizes this framework to one-to-many task
+allocation. Instead of assigning one task to each robot, it assigns
+ordered task sequences to robots and optimizes a min--max objective,
+where the goal is to reduce the maximum cost incurred by the slowest robot \citep{david_multi-robot_2021}.
+This objective is useful because it promotes balanced workload distribution across the fleet, and approximation algorithms with guarantees are known for the underlying
+multi-robot routing problem \citep{matthew_approximation_2015,
+turpin_goal_2014}. The framework computes robot--task, and task--task path costs on an occupancy-grid map using global planning,
+builds a utility cost matrix, and then applies either deterministic
+annealing \citep{david_deterministic_2021} or heuristic search
+depending on problem size. The resulting task sequences and paths are
+then passed to a trajectory adaptation layer.
+
+A key contribution of extended-SPADES is the use of multi-CHOMP as a local path adaptor. The planner modifies trajectories to resolve robot--robot conflicts while preserving the task allocation produced by the centralized planner \citep{zucker_chomp_2013}. The reported results show that extended-SPADES can produce near-optimal allocations and collision-free trajectories for small and medium-sized problems, with experiments involving up to 50 robots
+\citep{david_simultaneous_2025}.
+However, the same study also identifies important limitations: computational costs increase with the number of robots, multi-CHOMP can become expensive beyond moderate fleet sizes, and difficult corridor scenarios may lead to oscillations, local minima, or failure to find a complete solution. ROTOTILLER directly targets these limitations by reducing the cost of repeated path evaluation and by transforming trajectory adaptation into a rolling online process.
+
+\subsection{Graph-Based Cost Computation and Topological Abstractions}
+
+Task allocation depends strongly on the quality and update speed of
+the cost matrix. In many integrated planning frameworks, these costs
+are computed by running graph search directly on a grid map for every
+relevant robot--task and task--task pair. While this gives meaningful
+path-length estimates, it can become a bottleneck in large maps or
+online settings where costs must be updated repeatedly.
+Extended-SPADES follows this general approach by computing path
+lengths using global planners such as A$^\star$ or E$^\star$ on an
+occupancy-grid representation \citep{philippsen_smooth_2003,
+david_simultaneous_2025}.
+
+Topological graph representations provide an alternative
+\citep{lavalle_planning_2006}. Instead of searching over all grid
+cells, the free space is compressed into a sparse graph that captures
+the main connectivity of the environment. Nodes can represent
+intersections, corridor endpoints, rooms, or task stations, while
+edges represent traversable passages with metric weights. Topological
+maps have been shown to reduce memory consumption and planning time
+with respect to dense metric maps in large indoor environments, while
+preserving navigational efficiency \citep{muravyev_navtopo_2024}.
+Skeleton- and medial-axis-based constructions are particularly
+attractive in structured indoor settings, since the resulting graphs
+naturally follow corridor centerlines and capture doorway and
+junction connectivity \citep{choset_coverage_2001}; recent work has
+also shown that wavefront-propagated skeleton graphs can be built
+incrementally and support efficient topological planning
+\citep{niu_skeleton-based_2025}. For MRTA, this abstraction is
+attractive because allocation only requires reliable travel costs
+between relevant locations, not full grid-level search for every
+update. A topological cost space can therefore reduce repeated
+shortest-path computation while preserving the information needed for
+routing.
+
+ROTOTILLER adopts this direction by using a BFS-MAS topological graph
+extracted from the SLAM-derived occupancy map. The framework injects
+virtual station nodes into this graph and computes robot--station and
+station--station distances as weighted shortest paths. This differs
+from extended-SPADES, where the cost matrix is computed directly from
+grid-based global paths, and complements prior uses of topological
+graphs: NavTopo employs a topological map for localization and
+navigation of a single robot \citep{muravyev_navtopo_2024}, and
+skeleton-based topological graphs have been used to guide autonomous
+exploration \citep{niu_skeleton-based_2025}, whereas BFS-MAS serves
+here as a compressed cost space for fleet-level allocation, where
+repeated all-pairs queries must remain cheap over long missions. The
+resulting abstraction is intended to make cost recomputation faster
+and more suitable for online MRTA, especially in large indoor
+environments with many stations, tasks, and robots.
+
+\subsection{Optimization-Based Trajectory Planning and Multi-CHOMP}
+
+CHOMP, or Covariant Hamiltonian Optimization for Motion Planning, is
+an optimization-based planner that improves an initial trajectory by
+minimizing a functional composed of smoothness and obstacle-avoidance
+terms \citep{zucker_chomp_2013}. Its main advantage is that it can
+produce smooth, dynamically reasonable paths while using gradient
+information from obstacle cost fields, in contrast to sampling-based
+planners that require a separate smoothing post-processing step
+\citep{kuffner_rapidly-exploring_2001}. CHOMP has also been adapted to
+mobile robots and non-holonomic vehicles, making it suitable for
+wheeled platforms used in logistics and industrial settings
+\citep{david_gradient-based_2017, david_local_2018}.
+
+Multi-CHOMP extends this idea to several robots by adding an interference objective that penalizes unsafe proximity between robots at corresponding trajectory points. In extended-SPADES, this allows the system to resolve conflicts between initially planned paths without recomputing the whole task allocation. Two interference formulations are discussed in the reference work: one based on distance vectors between corresponding trajectory points, which is computationally efficient, and another inspired by the obstacle objective, which can be more robust in complex configurations. This makes multi-CHOMP useful for preserving allocation optimality while adapting trajectories locally.
+
+However, standard multi-CHOMP remains largely batch-oriented. It receives a set of reference paths, optimizes them, and returns adapted trajectories. If tasks change, obstacles move, or robots deviate from their planned paths, the system may need to replan or rerun optimization. Extended-SPADES partially addresses dynamic environments, but its experiments show that computation time and local minima remain critical issues in cluttered or constrained scenarios. ROTOTILLER addresses this by introducing rolling-CHOMP, where the optimizer continuously maintains a moving window of fleet trajectories from the current robot poses. This changes CHOMP from a post-processing step into an online trajectory maintenance mechanism.
+
+\subsubsection{Standard multi-CHOMP cost functional and update}
+    Given a set of initial reference trajectories
+    \begin{linenomath}
+    \begin{equation*}
+    \big\{\bar{\xi}_i\big\}_{i=1}^{N_R}, \qquad
+    \bar{\xi}_i = \big(\bar{x}_i(t_0),\dots,\bar{x}_i(t_T)\big),\ \bar{x}_i(t_j) \in \mathbb{R}^d,
+    \end{equation*}
+    \end{linenomath}
+    and a fixed obstacle cost field (e.g., derived from an occupancy grid), a standard multi-CHOMP formulation seeks optimized trajectories
+    \begin{linenomath}
+    \begin{equation}
+        \Xi^\star = \{\xi_i^\star\}_{i=1}^{N_R}
+        \label{eq:fleet_traj_matrix}
+    \end{equation}
+    \end{linenomath}
+    by minimizing the joint functional
+    \begin{linenomath}
+    \begin{equation}
+        \Xi^\star
+        =
+        \arg\min_{\Xi}
+        \left(
+        \sum_{i=1}^{N_R}
+        \big(
+        J_{\mathrm{s}}(\xi_i)
+        +
+        J_{\mathrm{o}}(\xi_i)
+        +
+        J_{\mathrm{t}}(\xi_i,\bar{\xi}_i)
+        \big)
+        +
+        J_{\mathrm{c}}(\Xi)
+        \right)
+        \label{eq:multi-chomp_minimization}
+    \end{equation}
+    \end{linenomath}
+    where:
+    \begin{itemize}
+        \item $J_{\mathrm{s}}(\xi_i)$ enforces dynamic regularity (e.g., penalizing velocity, acceleration, or jerk along $\xi_i$);
+        \item $J_{\mathrm{o}}(\xi_i)$ accumulates obstacle costs along the trajectory via a distance field in workspace or configuration space;
+        \item $J_{\mathrm{t}}(\xi_i,\bar{\xi}_i)$ penalizes deviation from the reference path produced by the global planner;
+        \item $J_{\mathrm{c}}(\Xi)$ penalizes inter-robot proximity to promote collision-free separation when multiple robots are optimized jointly.
+    \end{itemize}
+    
+    Following the original CHOMP derivation, optimization proceeds by covariant functional gradient descent on a finite waypoint parameterization. Let
+    \begin{linenomath}
+    \begin{equation*}
+    \xi_i^{(k)} = \big(x_i^{(k)}(t_0),\dots,x_i^{(k)}(t_T)\big)
+    \end{equation*}
+    \end{linenomath}
+    denote the trajectory of robot $i$ at iteration $k$, and let $A$ be the CHOMP metric (typically derived from a discretized differential operator encoding the desired notion of smoothness). The update rule is
+    \begin{linenomath}
+    \begin{equation*}
+    \xi_i^{(k+1)}
+    =
+    \xi_i^{(k)}
+    -
+    \alpha\,
+    A^{-1}
+    \nabla_{\xi_i}
+    \Big(
+    J_{\mathrm{s}} + J_{\mathrm{o}} + J_{\mathrm{t}} + J_{\mathrm{c}}
+    \Big)\Big|_{\xi_i = \xi_i^{(k)}},
+    \end{equation*}
+    \end{linenomath}
+    with step size $\alpha > 0$ and a fixed number of iterations $N_{\mathrm{iter}}$ or a convergence-based stopping criterion. The initial iterate is set to the reference trajectory,
+    \begin{linenomath}
+    \begin{equation*}
+    \xi_i^{(0)} = \bar{\xi}_i,
+    \end{equation*}
+    \end{linenomath}
+    and the final optimized trajectory is
+    \begin{linenomath}
+    \begin{equation*}
+    \xi_i^\star = \xi_i^{(N_{\mathrm{iter}})}.
+    \end{equation*}
+    \end{linenomath}
+    
+    In standard multi-CHOMP usage, both the reference trajectories $\{\bar{\xi}_i\}$ and the underlying cost fields (obstacle distances, inter-robot penalties) are treated as static during each optimization call: a batch of paths is generated once by a global planner, multi-CHOMP refines them until convergence or a fixed iteration budget is exhausted, and the resulting trajectories are then executed without further modification until a new global replanning step is triggered. This batch-oriented behavior yields high-quality motions for a given snapshot of the environment and task set, but it does not inherently provide a mechanism for continuous online updates when new tasks arrive or when the cost landscape changes rapidly.
+
+
+
+\subsection{Local Collision Avoidance and Decentralized Reactive Planning}
+
+Local collision-avoidance methods are often used to complement global
+planning. Approaches such as reciprocal collision avoidance
+\citep{siciliano_reciprocal_2011}, velocity-space methods, and
+sampling-based model predictive control \citep{williams_aggressive_2016}
+can react quickly to nearby robots and moving obstacles. Model
+Predictive Path Integral control and related sampling-based
+controllers are particularly attractive because they can handle
+nonlinear dynamics and uncertainty over a short horizon, and have
+recently been extended to decentralized multi-agent collision
+avoidance with formal safety guarantees
+\citep{williams_aggressive_2016, dergachev_model_2024}. These methods
+are useful for avoiding immediate collisions, especially in dense or
+partially unpredictable environments.
+
+However, local reactive methods do not usually solve the global
+allocation and coordination problem. They may avoid a collision in the
+short term while producing inefficient detours, repeated yielding, or
+deadlocks in narrow corridors — a failure mode documented in confined
+multi-agent navigation scenarios such as doorways and narrow passages,
+where purely reactive avoidance must be augmented with confined-space
+planning or global route information to remain deadlock-free
+\citep{dergachev_model_2024, chauvin_orca_astar_2024}. This
+limitation is important in structured logistics environments, where
+many conflicts are caused by shared bottlenecks that require
+fleet-level reasoning. For this reason, ROTOTILLER keeps a centralized
+coordination layer for task allocation and fleet trajectory
+maintenance, while still allowing local planners to execute refined
+trajectories.
+
+\subsection{Positioning of ROTOTILLER}
+
+The literature shows a clear need for methods that combine efficient
+task allocation, meaningful navigation costs, and online trajectory
+coordination \citep{antonyshyn_multiple_2023, chen_integrated_2021}.
+Extended-SPADES demonstrates the benefit of integrating task
+allocation with multi-robot trajectory adaptation
+\citep{david_simultaneous_2025}, but it remains limited by grid-based
+cost computation and batch-style trajectory refinement. Topological
+graph abstractions can reduce the cost of repeated path evaluation
+\citep{muravyev_navtopo_2024, niu_skeleton-based_2025}, while rolling
+optimization can make trajectory adaptation more responsive to online
+changes. ROTOTILLER combines these ideas in a single framework:
+BFS-MAS provides a compressed graph for fast cost matrix computation,
+resource-aware allocation balances distance and
+workload, while rolling-CHOMP continuously refines fleet trajectories
+during execution. In this way, ROTOTILLER extends the SPADES line of
+work toward scalable, online, and congestion-aware coordination for
+multi-robot logistics.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\section{Solution Approach}
+    ROTOTILLER is designed as an end-to-end framework that tightly couples centralized task 
+    allocation with optimization-based trajectory planning on top of a topological representation 
+    of the environment. The architecture operates on a ROS~2 stack and consumes three main input streams: a shared global costmap, a stream of task requests expressed in terms of station sequences and the current poses of all robots obtained from transform frames with respect to the map. A dedicated 
+    topological mapping node first compresses the occupancy grid into a sparse BFS-MAS topological graph (Appendix \ref{appendix:BFS_MAS}); this graph then becomes the backbone for all distance computations used by the 
+    allocator, while a fleet coordinator continuously refines and executes trajectories using a 
+    multi-CHOMP optimizer seeded by Nav2 global plans (Fig. \ref{fig:rototiller_system}). By separating the concerns of map 
+    compression, assignment, and trajectory refinement, but keeping them in a closed loop, 
+    ROTOTILLER achieves both computational efficiency and robustness to online task arrivals and 
+    obstacle updates in large logistics environments.
+
+
+
+    \begin{figure}[H]
+    %\isPreprints{\centering}{} % Only used for preprints
+    \includegraphics[width=\linewidth]{Images/Rototiller_system.png}
+    \caption{Overview of the ROTOTILLER architecture. At initialization, the robots are localized, a shared global costmap is built by fusing the per-robot lidar. The BFS-MAS node compresses the costmap into a topological graph, which is passed to the fleet coordinator together with the task list; the coordinator then alternates between cost-matrix construction, route allocation, and rolling-CHOMP trajectory refinement, dispatching trajectory segments to the Nav2 local planners.\label{fig:rototiller_system}}
+    \end{figure}   
+    \unskip
+    
+
+\subsection{Topological Graph as Cost Space}
+    
+    The motivation for replacing the metric costmap with a topological
+    graph in the allocation stage is the reduction of the search space for distance queries between robots and stations. In extended-SPADES, the cost matrices are populated by running a global planner (A$^\star$ or E$^\star$) on the occupancy grid for every robot-task and task-task pair \citep{philippsen_smooth_2003, david_simultaneous_2025}. \\
+    Because the cost of grid search grows with the number of cells, this step (rather than the assignment optimization itself)  dominates the allocation runtime whenever cost matrices must be rebuilt, for example when tasks arrive online or when robot poses change significantly.
+    \\
+    Niu et al. \citep{niu_skeleton-based_2025}, uses a skeleton based approach to reduce search space, while Muravyev et al. \citep{muravyev_navtopo_2024} compresses space through neural network descriptors. Both generate a topological map, but their main focus is navigation rather than task allocation.
+    \\
+    ROTOTILLER computes all allocation-relevant distances on a BFS-MAS topological graph $G_T = (V,E)$ extracted once from the SLAM-derived occupancy map and updated only when the map changes (Appendix~\ref{appendix:BFS_MAS}).
+    Robots and stations are associated to graph nodes through a projection (snapping) step, after which every distance query reduces to a weighted shortest-path computation on a
+    graph whose size depends on the topological complexity of the environment rather than on its metric resolution.
+    Since the allocator only requires travel-cost estimates between discrete locations and not
+    grid-level paths, this abstraction trades a bounded amount of cost
+    accuracy for a large reduction in query time (Fig.~\ref{fig: bfs_comparison}).
+    
+
+\subsection{Task Allocation Cost and Assignment Formulation}
+
+    Let $\mathcal{R} = \{1,\dots,N_R\}$ be the set of robots and
+    $\mathcal{S} = \{s_1,\dots,s_{N_S}\}$ be the set of stations involved in
+    a given task, obtained either from an explicit list of station
+    identifiers or from the expansion of station-type tokens. Let
+    $G_T = (V,E)$ denote the topological graph obtained from the
+    environment skeleton, and let $\bar{G}_T = (\bar V, \bar E)$ be its
+    augmentation with one virtual node per online station: station $s$ is
+    represented by a node $n_s \in \bar V \setminus V$ connected to its $k$
+    nearest nodes of $V$, with edge weights equal to the corresponding
+    Euclidean distances. All graph distances used below are computed on
+    $\bar{G}_T$ as weighted shortest-path lengths,
+    \begin{linenomath}
+    \begin{equation*}
+    d_G(u,v) = \mathrm{dist}_{\bar{G}_T}(u,v), \qquad u,v \in \bar V .
+    \end{equation*}
+    \end{linenomath}
+
+    Each robot $r \in \mathcal{R}$ is associated with a tail node
+    $n_r \in \bar V$, defined as the last station of its current route if a
+    task is in progress, or as the graph node nearest to its measured pose
+    otherwise. Robot $r$ has state variables
+    \begin{linenomath}
+    \begin{equation*}
+    \rho_r = \mathrm{battery\_soc}_r \cdot \mathrm{max\_range}_r, \qquad
+    u_r \in \mathbb{Z}_{\ge 0},
+    \end{equation*}
+    \end{linenomath}
+    denoting, respectively, its remaining range and its usage index, and an
+    immutable home-parking station $p_r \in \mathcal{S}$ assigned at
+    initialization.
+
+    A task specifies an ordered sequence of $L$ station groups
+    $G_1,\dots,G_L$. For robot $r$, each group is instantiated as a
+    robot-specific subset $G_k^{(r)} \subseteq \mathcal{S}$: an explicit
+    station identifier instantiates to the corresponding singleton, the
+    parking token instantiates to $\{p_r\}$, and a station-type token
+    instantiates to the subset of online stations of that type that are
+    currently available, i.e.,
+    \begin{linenomath}
+    \begin{equation}
+    G_k^{(r)} = \bigl\{\, s \in \mathcal{S}_{\mathrm{type}(k)} \;:\;
+    \mathrm{occ}(s) = 0 \;\wedge\; \mathrm{phys}(s) \in \{\emptyset, r\} \,\bigr\},
+    \label{eq:group_instantiation}
+    \end{equation}
+    \end{linenomath}
+    where $\mathrm{occ}(s) \in \{0,1\}$ is a logical reservation indicator
+    and $\mathrm{phys}(s) \in \{\emptyset\} \cup \mathcal{R}$ is the robot
+    physically located at $s$, if any, determined from measured pose within
+    a footprint radius. A candidate route for robot $r$ is an ordered tuple
+    \begin{linenomath}
+    \begin{equation*}
+    p = (s_1,\dots,s_L), \qquad s_k \in G_k^{(r)},
+    \label{eq:route}
+    \end{equation*}
+    \end{linenomath}
+    obtained by enumerating the Cartesian product
+    $G_1^{(r)} \times \cdots \times G_L^{(r)}$. A route $p$ is feasible for
+    robot $r$ if (i) it does not assign $p_r$ to any group other than one
+    resolved from the parking token, and vice versa, (ii) its first station
+    satisfies $\mathrm{occ}(s_1)=0$ and $\mathrm{phys}(s_1)\in\{\emptyset,r\}$,
+    and (iii) $n_r$ and $n_{s_1}$ lie in the same connected component of
+    $\bar{G}_T$, so that $d_G(n_r,n_{s_1})$ is defined.
+
+\subsubsection{Route cost.}
+    Let $\alpha_d$, and $\alpha_u \in \mathbb{R}_{>0}$ be
+    weighting coefficients for distance and usage,
+    respectively. For a feasible route $p=(s_1,\dots,s_L)$ of robot $r$,
+    the cost of reaching the first station is decomposed as
+    \begin{linenomath}
+    \begin{align}
+    c^{\mathrm{dist}}_{r,s_1} &= \alpha_d \, d_G(n_r,n_{s_1}), \label{eq:c_dist}\\[2pt]
+    c^{\mathrm{use}}_r &= \alpha_u \, u_r, \label{eq:c_use}
+    \end{align}
+    \end{linenomath}
+    and the total cost of route $p$ is
+    \begin{linenomath}
+    \begin{equation}
+    J(r,p) \;=\; c^{\mathrm{dist}}_{r,s_1}  + c^{\mathrm{use}}_r
+    \;+\; \alpha_d \sum_{k=1}^{L-1} d_G(n_{s_k},n_{s_{k+1}}).
+    \label{eq:route_cost}
+    \end{equation}
+    \end{linenomath}
+    Equation~\eqref{eq:route_cost} combines a graph-distance term, expressed
+    in the same physical units as $d_G$ and a usage term proportional to the
+    number of tasks currently attributed to the robot; $\alpha_d$ and $\alpha_u$ therefore also act as conversion factors that render the two components commensurate in the scalar objective
+    $J(r,p)$.
+
+\subsubsection{Assignment problem.}
+    Let $\tau$ be a pending task and let $\mathcal{R}_\tau \subseteq \mathcal{R}$ be the set of robots eligible for assignment to $\tau$,
+    namely robots that are idle or currently executing a preemptible
+    return-to-parking route. The feasible assignment set for $\tau$ is
+    \begin{linenomath}
+    \begin{equation*}
+    \mathcal{A}_\tau = \bigl\{\, (r,p) \;:\; r \in \mathcal{R}_\tau,\;
+    p \in G_1^{(r)} \times \cdots \times G_L^{(r)},\; p \text{ feasible for } r \,\bigr\}.
+    \label{eq:feasible_set}
+    \end{equation*}
+    \end{linenomath}
+    For every $(r,p) \in \mathcal{A}_\tau$ a binary decision variable
+    $x_{r,p} \in \{0,1\}$ indicates whether route $p$ is assigned to robot
+    $r$. Task $\tau$ is allocated by solving the binary program
+    \begin{linenomath}
+    \begin{align}
+    \min_{x} \quad & \sum_{(r,p) \in \mathcal{A}_\tau} J(r,p)\, x_{r,p} \label{eq:mip_obj}\\
+    \text{s.t.} \quad
+    & \sum_{(r,p) \in \mathcal{A}_\tau} x_{r,p} = 1, \label{eq:mip_assign}\\
+    & \sum_{\substack{(r,p) \in \mathcal{A}_\tau \\ p_1 = s}} x_{r,p} \le 1,
+    \qquad \forall s \in \mathcal{S}, \label{eq:mip_mutex}\\
+    & x_{r,p} \in \{0,1\}, \qquad \forall (r,p) \in \mathcal{A}_\tau. \label{eq:mip_bin}
+    \end{align}
+    \end{linenomath}
+    Constraint~\eqref{eq:mip_assign} enforces that exactly one
+    robot--route pair is selected for $\tau$, and
+    constraint~\eqref{eq:mip_mutex} prevents two robots from being routed
+    to the same first station $s$ within the same allocation instance.
+    Denoting the optimal solution by $(r^\star,p^\star)$, robot $r^\star$
+    is dispatched along $p^\star$, and, if $r^\star$ was previously
+    executing a return-to-parking route, that route is preempted.
+
+    Given a batch of pending tasks $\{\tau_1,\dots,\tau_M\}$ ordered by
+    non-increasing priority, problem \eqref{eq:mip_obj}--\eqref{eq:mip_bin}
+    is solved sequentially for $\tau_1,\dots,\tau_M$; after each
+    allocation, $\mathcal{R}_{\tau_{i+1}}$ and the occupancy indicators
+    $\mathrm{occ}(\cdot)$, $\mathrm{phys}(\cdot)$ used to build
+    $\mathcal{A}_{\tau_{i+1}}$ via~\eqref{eq:group_instantiation} are
+    updated to reflect the outcome of task $\tau_i$.
+
+\subsubsection{Computational complexity.}
+    For a task with $\mathcal{R}_\tau$ eligible robots and station groups
+    $G_1^{(r)},\dots,G_L^{(r)}$, the cardinality of the feasible set is
+    bounded by
+    \begin{linenomath}
+    \begin{equation}
+    |\mathcal{A}_\tau| = \mathcal{O}\!\left(
+    |\mathcal{R}_\tau| \cdot \max_{r \in \mathcal{R}_\tau}
+    \textstyle\prod_{k=1}^{L} \bigl|G_k^{(r)}\bigr|
+    \right),
+    \label{eq:complexity}
+    \end{equation}
+    \end{linenomath}
+    which grows exponentially with the route length $L$, where $L$ is the number of stops in a route rather than the total distance between stations. The
+    program~\eqref{eq:mip_obj}--\eqref{eq:mip_bin} is solved with a
+    general-purpose mixed-integer programming solver (SCIP, via the
+    OR-Tools linear-solver interface), so that the overall allocation time
+    per task depends both on the enumeration cost~\eqref{eq:complexity}
+    and on the solver's runtime for the resulting binary program.
+
+\subsection{Rolling-CHOMP}
+    At the trajectory level, ROTOTILLER implements a rolling-window variant
+    of CHOMP~\cite{david_simultaneous_2025}. Let $\mathcal{R} = \{1,\dots,N_R\}$ denote the
+    set of robots and $\{t_0,\dots,t_T\}$ a fixed temporal discretization of
+    the planning horizon, with $T+1$ waypoints per robot, uniform time step
+    $\Delta t$, and horizon length $T\Delta t$. For each robot $i \in
+    \mathcal{R}$, a trajectory is represented as a sequence of planar
+    waypoints
+    \begin{linenomath}
+    \begin{equation*}
+    \xi_i = \big(x_i(t_0),\dots,x_i(t_T)\big), \qquad x_i(t_j) \in \mathbb{R}^2,
+    \end{equation*}
+    \end{linenomath}
+    and the stacked fleet trajectory is denoted $\xi = (\xi_1,\dots,\xi_{N_R}) \in \mathbb{R}^{2(T+1)N_R}$ ~ (Eq.~\ref{eq:fleet_traj_matrix}).
+
+    \begin{figure}[H]
+    %\isPreprints{\centering}{} % Only used for preprints
+    \includegraphics[width=0.7\linewidth]{Images/rolling_chomp.png}
+    \caption{Rolling-window trajectory update. Unlike batch multi-CHOMP, the
+    optimizer is not reinitialized at each cycle: frames $t_1$ to $t_T$ of
+    the previous solution are retained, frame $t_0$ is discarded, and a new
+    terminal frame $t_{T+1}$ is appended in which robots are held stationary
+    at their final waypoints. The first frame is re-anchored to the measured
+    robot poses before each optimization cycle.\label{fig:rolling_chomp}}
+    \end{figure}
+    \unskip
+
+\subsubsection{Reference paths from Nav2 and clipping.}
+    Whenever the allocator publishes a new goal for robot $i$, the fleet
+    coordinator requests a global plan, returned as a discrete
+    sequence of waypoints
+    \begin{linenomath}
+    \begin{equation*}
+    P_i = \big(p_i^0,\dots,p_i^{M_i}\big), \qquad p_i^k \in \mathbb{R}^2.
+    \end{equation*}
+    \end{linenomath}
+    Before use, $P_i$ is clipped to the robot's measured pose $c_i$ by
+    discarding its stale leading portion,
+    \begin{linenomath}
+    \begin{equation*}
+    \tilde{P}_i = \big(p_i^{k^\star},\dots,p_i^{M_i}\big), \qquad
+    k^\star = \operatorname*{arg\,min}_{0 \le k \le \min(M_i,K)} \lVert p_i^k - c_i \rVert,
+    \end{equation*}
+    \end{linenomath}
+    with search window $K$ waypoints, which removes rubber-banding
+    introduced by planner latency. The discrete reference trajectory for
+    robot $i$ in optimization cycle $m$ is then constructed by resampling
+    $\tilde{P}_i$ at $T+1$ points uniformly spaced by arc length, yielding
+    \begin{linenomath}
+    \begin{equation*}
+    \bar{\xi}_i^{(m)} = \big(\bar{x}_i^{(m)}(t_0),\dots,\bar{x}_i^{(m)}(t_T)\big).
+    \end{equation*}
+    \end{linenomath}
+    For robots currently executing an optimized trajectory, the previous
+    solution $\xi_i^{(m-1)}$ is reused as reference,
+    \begin{linenomath}
+    \begin{equation*}
+    \bar{\xi}_i^{(m)} = \xi_i^{(m-1)}.
+    \end{equation*}
+    \end{linenomath}
+    For idle robots without a goal, the coordinator generates a stationary
+    holding trajectory at the current pose $c_i$,
+    \begin{linenomath}
+    \begin{equation*}
+    \bar{\xi}_i^{(m)} = \big(c_i,\dots,c_i\big),
+    \end{equation*}
+    \end{linenomath}
+    which prevents spurious motion while still letting robot $i$
+    participate, as a static obstacle, in the joint optimization.
+
+\subsubsection{Rolling-window operator.}
+    At each optimization cycle $m$, the fleet trajectory is not
+    reinitialized from scratch. Let $\mathcal{S}$ denote the rolling-window
+    shift operator that maps the converged solution of cycle $m-1$,
+    $\xi^{(m-1)}$, to the initial guess of cycle $m$. For every robot $i$
+    that did not receive a new goal during cycle $m-1$, $\mathcal S$ acts
+    waypoint-wise as
+    \begin{linenomath}
+    \begin{equation}
+    \bar{x}_i^{(m)}(t_j) =
+    \begin{cases}
+    c_i, & j = 0, \\[4pt]
+    x_i^{(m-1)}(t_{j+1}), & j = 1,\dots,T-1, \\[4pt]
+    x_i^{(m-1)}(t_T), & j = T,
+    \end{cases}
+    \label{eq:window_shift}
+    \end{equation}
+    \end{linenomath}
+    i.e., $\mathcal S$ (i) drops frame $t_0$ of the previous solution, (ii)
+    shifts frames $t_1,\dots,t_T$ back by one index to occupy positions
+    $t_0,\dots,t_{T-1}$, (iii) appends a new terminal frame $t_T$ (relabeled
+    from the pre-shift $t_{T+1}$) by holding the robot stationary at its
+    previous final waypoint, $x_i^{(m)}(t_T) = x_i^{(m-1)}(t_T)$, and (iv)
+    overwrites the resulting first frame with the measured pose $c_i$,
+    re-anchoring the trajectory to the true fleet state rather than to the
+    state predicted at cycle $m-1$.
+    
+    For a robot $i$ that received a new goal during cycle $m-1$, $\bar{\xi}_i^{(m)}$ is instead obtained from
+    the freshly clipped and resampled path, as described above, and
+    the shift operator is not applied to that robot in cycle $m$.
+
+    The block-tridiagonal smoothness matrix $A \in \mathbb{R}^{2(T+1)
+    \times 2(T+1)}$ underlying the finite-difference velocity penalty (with
+    diagonal blocks $2I_2$ and off-diagonal blocks $-I_2$) and its
+    fleet-stacked, block-diagonal counterpart $A_{\mathcal R} =
+    \mathrm{blkdiag}(A,\dots,A) \in \mathbb{R}^{2(T+1)N_R \times 2(T+1)N_R}$
+    are built once from $N_R$ and $T$ and are reused unchanged across
+    optimization cycles, together with their precomputed inverse
+    $A_{\mathcal R}^{-1}$; only the waypoint vector $\xi$ and the obstacle
+    cost field (Sec.~\ref{sec:chomp_costs}), recomputed from the latest
+    costmap, are updated between cycles. Because the smoothness metric and
+    the waypoint parameterization are unchanged, warm-starting from
+    $\mathcal{S}(\xi^{(m-1)})$ requires fewer iterations to
+    converge than a cold restart from raw global plans
+    (Fig.~\ref{fig:rolling_chomp}).
+
+\subsubsection{Cost functional and optimization.}
+    \label{sec:chomp_costs}
+    The fleet trajectory $\xi$ is optimized by minimizing
+    \begin{linenomath}
+    \begin{equation}
+    U(\xi) = U_{\mathrm{obs}}(\xi) + \lambda \, U_{\mathrm{smooth}}(\xi) + \mu \, U_{\mathrm{int}}(\xi),
+    \label{eq:multi-chomp_minimization}
+    \end{equation}
+    \end{linenomath}
+    where $U_{\mathrm{smooth}}(\xi) = \tfrac{1}{2}\xi^\top A_{\mathcal R}
+    \xi$ penalizes trajectory curvature, $U_{\mathrm{obs}}(\xi)$ accumulates
+    a signed distance-to-obstacle cost evaluated on a Gaussian-smoothed
+    costmap along each waypoint, and $U_{\mathrm{int}}(\xi)$ penalizes
+    pairwise inter-robot proximity below a safety distance $d_{\mathrm
+    safe} = 2r$, with $r$ the robot radius. Trajectories are updated by
+    functional gradient descent,
+    \begin{linenomath}
+    \begin{equation}
+    \xi \leftarrow \xi - \eta^{-1}\, A_{\mathcal R}^{-1} \nabla U(\xi),
+    \label{eq:chomp_update}
+    \end{equation}
+    \end{linenomath}
+    with start and goal waypoints of every robot held fixed at each
+    iteration, and the optimization is run for at most $N_{\max}$
+    iterations, terminating early if the cost change $|U(\xi^{(n)}) -
+    U(\xi^{(n-1)})|$ remains below a tolerance $\varepsilon$ for three
+    consecutive iterations after a minimum of ten iterations. The complete
+    set of hyperparameters used in the rolling-CHOMP optimizer is reported
+    in Table~\ref{table:chomp_params}.
+
+    \begin{table}[H]
+    \caption{Rolling-CHOMP parameters.\label{table:chomp_params}}
+    \begin{tabularx}{\textwidth}{lXc}
+    \toprule
+    \textbf{Symbol / parameter} & \textbf{Description} & \textbf{Value} \\
+    \midrule
+    $T+1$  & Waypoints per robot trajectory & 100 \\
+    $\Delta t$  & Time step between waypoints & 0.1~s \\
+    $\eta$  & Gradient-descent step-size denominator & $10^{4}$ \\
+    $\lambda$  & Smoothness weight & 0.01 \\
+    $\mu$  & Inter-robot interference weight & 10.0 \\
+    $r$  & Robot radius & 0.2~m \\
+    $d_{\mathrm{safe}} = 2r$ & Pairwise collision threshold & 0.4~m \\
+    Obstacle cutoff distance & Max.\ range of obstacle-cost influence & 4.0~m \\
+    $I_{\max cold}$  & Iteration cap for cold start & 100 \\
+    $I_{\max warm}$  & Iteration cap rolling update & 10 \\
+    $\varepsilon$  & Plateau tolerance on $|\Delta U|$ & $10^{-4}$ \\
+    Plateau patience & Consecutive sub-tolerance iterations to stop & 3 \\
+    Solver tick rate & Internal optimizer step period & 20~ms \\
+    Coordination loop rate & Fleet coordinator update period & 0.5~s \\
+    \bottomrule
+    \end{tabularx}
+    \end{table}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Results}
+
+    All experiments were conducted in Gazebo classic on two platforms:
+    a high-performance workstation equipped with an AMD Ryzen 7 X3D-series CPU and an NVIDIA RTX 4070~Ti GPU, and a mobile-grade workstation
+    equipped with an Intel Core i7-11850H CPU and an NVIDIA RTX A2000 GPU.
+    The full stack ran on ROS~2 Humble;
+    throughout all experiments the simulator maintained a real-time factor of 1.0 on both
+    platforms, indicating that the coordination stack (including the
+    rolling-CHOMP optimization at every cycle) operates within the
+    real-time budget with negligible overhead.
+    
+    The hospital-like environment (Figure~\ref{fig: simulation_environment}) was navigated by
+    six differential-drive TurtleBot waffle robots; global reference paths were computed by the Nav2 smac planner.
+    
+    Both CHOMP variants used fleet size $NR\in{2,4,6}$  and the parameter set reported in Table~\ref{table:chomp_params} (with exception for $I_{\max warm}$, used only by rolling-CHOMP),
+    so that any performance difference is attributable solely to the rolling-window mechanism. Task sequences were generated from fixed random seeds and dispatched at random intervals drawn uniformly from
+    $[0.5, 1.0]$~s until the requested number of tasks was enqueued;
+    each run was terminated after a 5~min cutoff.
+    
+
+    
+\subsection{Cost matrix computation improvement}
+    
+    In order to quantify improvements in cost matrix construction times gained from
+    switching from metric to topological-based mapping, the following methodology was
+    implemented:
+    
+    \begin{enumerate}
+        \item We generate, for each map in the benchmark, $n = 100$ pairs of random
+        start and end points ($2n = 200$ feasible points) sampled uniformly from the
+        free cells of a metric occupancy map. Maps are drawn from two datasets:
+        \emph{complete} maps, obtained from Gazebo simulation environments and
+        warehouse building (BIM) models, and \emph{incomplete} maps, representative
+        of partial SLAM reconstructions obtained from public laser-scan
+        datasets~\cite{SLAM_pre-2014_dataset} and real warehouse scans. All maps are converted
+        to a common \texttt{.pgm} format. Map size ranges from very small (2000 pixels) to very large (2$M+$ px) for a total of 16 maps.
+        \item For each start--end pair, an optimal path is obtained through A$^\star$
+        on the 8-connected metric grid using the octile heuristic. We use a
+        standalone A$^\star$ implementation instead of reproducing the ROS~2
+        \texttt{smac\_planner}, as the latter shares the same asymptotic time
+        complexity as A$^\star$\footnote{Smac Planner's 2D variant is a grid-based
+        best-first search sharing A$^\star$'s $O(E\log V)$ complexity; differences are
+        limited to constant-factor optimizations such as costmap downsampling and
+        heuristic caching.} and the comparison targets algorithmic
+        complexity rather than implementation-specific engineering, avoiding
+        unnecessary ROS~2 runtime overhead in the pure-Python benchmarking pipeline.
+        \item A topological map is generated from the metric map through BFS-MAS,
+        with free-space seeding enabled (seeding distance equal to twice the robot
+        footprint radius $r$).
+        \item Shortest-path queries for the same start--end pairs are computed again
+        on the topological graph. Start and end points are projected onto the graph
+        by \emph{snapping} them to the nearest node (average snap distance
+        11~px for the seeded graph);
+        \item Computation times are compared between the metric A$^\star$ and the
+        cumulative graph generation + topological query times. To ensure fairness,
+        only trials in which none of the evaluated methods failed are considered.
+        All benchmarks were run with our unoptimized Python implementation on
+        standard workstation hardware AMD (Ryzen 7 X3D CPU)
+    \end{enumerate}
+    
+\subsubsection{Per-query cost}
+    On average, computing a \emph{single} path on the seeded topological graph took
+    2.08~ms, compared with 298.3~ms for A$^\star$ on the metric map, a $143\times$
+    per-query speedup, while the average path cost increased by 21\,\% (from 547 to
+    663~px, Table~\ref{table:BFS_comp}) and the average Hausdorff distance to the
+    grid-optimal path was 46~px.
+    
+\subsubsection{Full cost-matrix cost in the ROS2 implementation}
+    Since the allocator issues $N_R \times N_S + N_S^2$ distance queries every time
+    the cost matrices are rebuilt, the cost of a \emph{full matrix rebuild} is
+    $Q \cdot t_{A^\star}$ on the metric map, versus $t_{\text{gen}} + Q \cdot
+    t_{\text{topo}}$ on the topological graph, where $Q = N_R N_S + N_S^2$.
+    The one-time graph construction ($t_{\text{gen}} = 185$~ms on average in the
+    C\texttt{++} ROS~2 node, which is effectively bounded by the 1~Hz global-costmap
+    update rate) is therefore amortized across all subsequent queries: with the optimized NAV2 smac planner query time of $\approx 60$~ms and $t_{\text{topo}} \approx 2.08$~ms per query,
+    the break-even point is reached after three queries for our application  (fewer
+    for fleet sizes greater than three), after which every cost-matrix rebuild is
+    approximately two orders of magnitude faster than grid-based evaluation.
+    The speedup grows with the difference between grid-search and topological
+    complexity, and is dictated by the BFS-MAS resolution parameter $r$ (usually
+    set equal to the robot radius); the average cost increase grows proportionally with $r$.
+    
+    \begin{table}[H] 
+    %\small % Change table font size
+    \caption{Comparison between A* path computation on metric vs topological graph obtained with A*.\label{table:BFS_comp}}
+    %\isPreprints{\centering}{} % Only used for preprints
+    \begin{tabularx}{\textwidth}{CCC}
+    \toprule
+    \textbf{Item}	& \textbf{A*}	& \textbf{BFS-MAS} \\
+    \midrule
+    Avg. runtime		& $298.3 ~ ms$		& $2.08 ~ms$\\
+    Runtime speedup		& -			& $143\times$\\
+    Avg. path cost		& $547~px$			& $663~px$\\
+    Cost increase		& -			& $21\%$ \\
+    Avg. Hausdorff distance		& $1$			& $46$\\
+    Avg. graph build time \textsuperscript{1}	& -			& $ 185 ~ ms$ \textsuperscript{2}\\
+    \bottomrule
+    \end{tabularx}
+    \noindent{\footnotesize{\textsuperscript{1} C++ implementation with optimizations. \textsuperscript{2} One-time cost; amortized over all subsequent distance queries.}}
+    \end{table}
+    
+    While the graph computation time is non-zero, the runtime speedup with respect to the computation on the increased search space means we can define a boundary on the map dimension / fleet size graph where one method is more efficient than the other (fig. \ref{fig: bfs_comparison})
+    
+    \begin{figure}[H]
+    %\isPreprints{\centering}{} % Only used for preprints
+    \includegraphics[width=\linewidth]{Images/t_diff_heatmap.png}
+    \caption{Cost-matrix computation time as a function of map size (in pixels) and fleet number. Green: A$^\star$ on the occupancy grid. Red: BFS-MAS topological graph (including graph construction time). The crossover boundary marks the regime in which the topological cost space becomes preferable\label{fig: bfs_comparison}}
+    \end{figure}   
+    \unskip
+    
+    \subsection{Rolling-CHOMP}
+    
+    Improvements with respect to a standard multi-CHOMP approach were tested in a simulated environment comprising six differential robots navigating a hospital-like structure (fig. \ref{fig: simulation_environment}).
+    Task origins were initialized with three different methods to simulate real-world applications: 
+    \begin{enumerate}
+    \item	Three areas, each task from that area is identified with a unique task label (e.g., pick up and delivery locations, fig. \ref{fig:task_areas}) 
+    \item	Three areas, each task from that area can have a different label from the listed ones (e.g., maintenance operations, sampling)
+    \item	All task origins and labels are completely random.
+    \end{enumerate}
+    
+    Parking locations were kept the same for the first two methodologies, and randomized along with the rest for the third.
+    The allocation algorithm used was the same for both batch multi-CHOMP and rolling-CHOMP.
+    
+    \begin{figure}[H]
+    %\isPreprints{\centering}{} % Only used for preprints
+    \includegraphics[width=\linewidth]{Images/gazebo robot.png}
+    \caption{The Gazebo hospital simulation environment populated by 6 turtlebots. Their lidar ranges are visible in blue.\label{fig: simulation_environment}}
+    \end{figure}   
+    \unskip
+    
+    \begin{figure}[H]
+    %\isPreprints{\centering}{} % Only used for preprints
+    \includegraphics[width=\linewidth]{Images/Parking_areas.png}
+    \caption{Task and parking locations for the three sampling scenarios. In the homogeneous scenario each area generates tasks of a single label; in the mixed scenario each area generates tasks of all labels (A, B, and C); in the random scenario (not shown) task origins, labels, and parking positions are all randomized.\label{fig:task_areas}}
+    \end{figure}   
+    \unskip
+    
+    The allocation and navigation followed this sequence:
+    
+    \begin{enumerate}
+    \item	A set of $n$ randomized (seeded for reproducibility) task sequences is generated and dispatched at randomly sampled intervals;
+    \item	When a new task is received, the system must assign a robot if available or add it to a queue if no allocation is feasible;
+    \item	The robot assigned to the task must navigate through each goal in the specified order and return to parking if no other task is in the pending list, else it gets assigned a new task.
+    \end{enumerate}
+    
+    \begin{figure}[H]
+    \begin{adjustwidth}{-\extralength}{0cm}
+    \centering
+    %\isPreprints{\centering}{} % Only used for preprints
+    \includegraphics[width=\linewidth]{Images/distance_over_time_all_scenarios.png}
+    \caption{Average and pointwise minimum inter-robot distance over time for multi-CHOMP and rolling-CHOMP in all run scenarios. The two methods maintain comparable clearance throughout.\label{fig:distance_comparison_over_time}}
+    \end{adjustwidth}
+    \end{figure}
+    \unskip
+
+    % \begin{figure}[H]
+    % \begin{adjustwidth}{-\extralength}{0cm}
+    % \centering
+    % %\isPreprints{\centering}{} % Only used for preprints
+    % \subfloat[\centering]{\includegraphics[width=0.7\linewidth]{Images/distance_over_time_fleets_legible.png}}\\
+    % \subfloat[\centering]{\includegraphics[width=0.7\linewidth]{Images/distance_over_time_r6_scenarios_legible.png}}
+    % \caption{Minimum inter-robot distance over time for batch multi-CHOMP and rolling-CHOMP in a representative run. The two methods maintain comparable clearance throughout.\label{fig:distance_comparison_over_time}}
+    % \end{adjustwidth}
+    % \end{figure}
+    % \unskip
+    
+    \begin{figure}[H]
+    % \begin{adjustwidth}{-\extralength}{0cm}
+    %\isPreprints{\centering}{} % Only used for preprints
+    \includegraphics[width=\linewidth]{Images/completed_tasks_over_time_full.png}
+    \caption{Cumulative completed tasks over time for batch multi-CHOMP and rolling-CHOMP with fleets of two, four, and six robots (a) and the four r6 scenarios, including dynamic (b).\label{fig:completed_tasks_over_time}}
+    % \end{adjustwidth}
+    \end{figure}   
+    
+    
+    Figure~\ref{fig:distance_comparison_over_time} shows the minimum
+    inter-robot distance over time for one representative run of each method:
+    the clearance profiles of multi-CHOMP and rolling-CHOMP are comparable, indicating that the rolling formulation preserves collision-avoidance behavior,
+    while the run itself is completed in substantially less time.
+    Figure~\ref{fig:completed_tasks_over_time} reports the corresponding task-completion profiles for fleets of two, four and six robots. 
+    
+    Table~\ref{table:fleet_size_tasks} summarizes the fleet-scaling
+    benchmark. Rolling-CHOMP dominates at every fleet size: it completed
+    more tasks within the cutoff (13 versus 10 with six robots, 13 versus
+    7 with four robots, and 6 versus 4 with two robots) and achieved lower
+    average completion times (21.9~s versus 27.6~s with six robots, 21.2~s
+    versus 41.4~s with four robots, and 41.0~s versus 67.7~s with two
+    robots).
+    
+    
+    \begin{table}[H]
+        \caption{Task completion for different fleet sizes. \label{table:fleet_size_tasks}}
+        \begin{tabularx}{\textwidth}{C CC CC}
+        \toprule
+        \multirow{2}{*}{\textbf{Fleet size}} & \multicolumn{2}{c}{\textbf{Completed tasks}} & \multicolumn{2}{c}{\textbf{Avg. completion time (s)}} \\
+        \cmidrule(lr){2-3} \cmidrule(lr){4-5}
+         & \textbf{multi-CHOMP} & \textbf{rolling-CHOMP} & \textbf{multi-CHOMP} & \textbf{rolling-CHOMP} \\
+        \midrule
+        2 robots & $4$  & $6$  & $67.7$ & $41.0$ \\
+        4 robots & $7$  & $13$ & $41.4$ & $21.2$ \\
+        6 robots & $10$ & $13$ & $27.6$ & $21.9$ \\
+        \bottomrule
+        \end{tabularx}
+    \end{table}
+        
+    The task-distribution benchmark
+    (Table~\ref{table:task_distribution}), averaged over three 6-robot runs per scenario under the same 5~min cutoff, confirms this trend across heterogeneous workloads.
+    Rolling-CHOMP completed 33 tasks in total against 31 for batch multi-CHOMP, with fewer incomplete tasks (3 versus 4), and reduced the overall average completion time from 75.36~s to 51.18~s, a reduction of approximately 32\%.
+    The improvement is consistent across all three task distributions: homogeneous areas,
+    mixed areas, and fully random origins, with the largest margin in the
+    homogeneous-area scenario (45.60~s versus 75.00~s).
+    We attribute these gains to two properties of the rolling formulation: warm-starting each
+    cycle from the shifted previous solution concentrates the fixed
+    iteration budget on the portion of the fleet trajectory affected by
+    new information, rather than re-converging from raw global plans 
+    (from empirical observation convergence from warm started paths is reached after as low as three cycles for minimal changes of the costmap such as lidar noise);
+    and re-anchoring the window to the measured robot poses at every cycle prevents drift between the planned and executed trajectories.
+    
+    \begin{table}[H] 
+    %\small % Change table font size
+    \caption{Task completion for different task distributions: Homogeneous task areas (O), mixed task areas (M), and random task positions (R) \label{table:task_distribution}}
+    %\isPreprints{\centering}{} % Only used for preprints
+    \begin{tabularx}{\textwidth}{CCC}
+    \toprule
+    \textbf{Item}	& \textbf{multi-CHOMP}	& \textbf{rolling-CHOMP} \\
+    \midrule
+    O. avg. completion time	& $75.00~s$		& $45.60~s$\\
+    O. completed tasks	& $11$		& $11$\\
+    \midrule
+    M. avg. completion time	& $64.20~s$			& $41.55~s$\\
+    M. completed tasks	& $11$		& $12$\\
+    \midrule
+    R. avg. completion time	& $91.71~s$		& $71.64~s$\\
+    R. completed tasks	& $9$		& $10$\\
+    \midrule
+    Overall avg. \\ completion time	& $75.36~s$			& $51.18~s$\\
+    
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+
+% This section may be divided by subheadings. It should provide a concise and precise description of the experimental results, their interpretation as well as the experimental conclusions that can be drawn.
+% \subsection{Subsection}
+% \subsubsection{Subsubsection}
+
+% Bulleted lists look like this:
+% \begin{itemize}
+% \item	First bullet;
+% \item	Second bullet;
+% \item	Third bullet.
+% \end{itemize}
+
+% Numbered lists can be added as follows:
+% \begin{enumerate}
+% \item	First item; 
+% \item	Second item;
+% \item	Third item.
+% \end{enumerate}
+
+% The text continues here.
+
+% \subsection{Figures, Tables and Schemes}
+
+% All figures and tables should be cited in the main text as Figure~\ref{fig1}, Table~\ref{tab1}, etc.
+
+% \begin{figure}[H]
+% %\isPreprints{\centering}{} % Only used for preprints
+% \includegraphics[width=4.0 cm]{Definitions/logo-mdpi}
+% \caption{This is a figure. Schemes follow the same formatting.\label{fig1}}
+% \end{figure}   
+% \unskip
+
+% \begin{table}[H] 
+% %\small % Change table font size
+% \caption{This is a table caption. Tables should be placed in the main text near to the first time they are~cited.\label{tab1}}
+% %\isPreprints{\centering}{} % Only used for preprints
+% \begin{tabularx}{\textwidth}{CCC}
+% \toprule
+% \textbf{Title 1}	& \textbf{Title 2}	& \textbf{Title 3}\\
+% \midrule
+% Entry 1		& Data			& Data\\
+% Entry 2		& Data			& Data \textsuperscript{1}\\
+% \bottomrule
+% \end{tabularx}
+
+% \noindent{\footnotesize{\textsuperscript{1} Tables may have a footer.}}
+% \end{table}
+
+% The text continues here (Figure~\ref{fig2} and Table~\ref{tab2}).
+
+% % Example of a figure that spans the whole page width and with subfigures. The same concept works for tables, too.
+% \begin{figure}[H]
+% %\isPreprints{}{% This command is only used for ``preprints''.
+% \begin{adjustwidth}{-\extralength}{0cm}
+% \centering
+% %} % If the paper is ``preprints'', please uncomment this parenthesis.
+% \subfloat[\centering]{\includegraphics[width=7.0cm]{Definitions/logo-mdpi}}
+% %\hfill
+% \subfloat[\centering]{\includegraphics[width=7.0cm]{Definitions/logo-mdpi}}\\
+% \subfloat[\centering]{\includegraphics[width=7.0cm]{Definitions/logo-mdpi}}
+% %\hfill
+% \subfloat[\centering]{\includegraphics[width=7.0cm]{Definitions/logo-mdpi}}
+% %\isPreprints{}{% This command is only used for ``preprints''.
+% \end{adjustwidth}
+% %} % If the paper is ``preprints'', please uncomment this parenthesis.
+% \caption{This is a wide figure. Schemes follow the same formatting. If there are multiple panels, they should be listed as: (\textbf{a}) Description of what is contained in the first panel. (\textbf{b}) Description of what is contained in the second panel. (\textbf{c}) Description of what is contained in the third panel. (\textbf{d}) Description of what is contained in the fourth panel. Figures should be placed in the main text near to the first time they are cited. A caption on a single line should be centered.\label{fig2}}
+% \end{figure} 
+
+% \begin{table}[H]
+% \caption{This is a wide table.\label{tab2}}
+% %\isPreprints{\centering}{% This command is only used for ``preprints''.
+% 	\begin{adjustwidth}{-\extralength}{0cm}
+% %} % If the paper is ``preprints'', please uncomment this parenthesis.
+% %\isPreprints{\begin{tabularx}{\textwidth}{CCCC}}{% This command is only used for ``preprints''.
+% 		\begin{tabularx}{\fulllength}{CCCC}
+% %} % If the paper is ``preprints'', please uncomment this parenthesis.
+% 			\toprule
+% 			\textbf{Title 1}	& \textbf{Title 2}	& \textbf{Title 3}     & \textbf{Title 4}\\
+% 			\midrule
+% \multirow[m]{3}{*}{Entry 1 *}	& Data			& Data			& Data\\
+% 			  	                   & Data			& Data			& Data\\
+% 			             	      & Data			& Data			& Data\\
+%                    \midrule
+% \multirow[m]{3}{*}{Entry 2}    & Data			& Data			& Data\\
+% 			  	                  & Data			& Data			& Data\\
+% 			             	     & Data			& Data			& Data\\
+% 			\bottomrule
+% 		\end{tabularx}
+% %		\isPreprints{}{% This command is only used for ``preprints''.
+% 	\end{adjustwidth}
+% %} % If the paper is ``preprints'', please uncomment this parenthesis.
+% 	\noindent{\footnotesize{* Tables may have a footer.}}
+% \end{table}
+
+% %\begin{listing}[H]
+% %\caption{Title of the listing}
+% %\rule{\columnwidth}{1pt}
+% %\raggedright Text of the listing. In font size footnotesize, small, or normalsize. Preferred format: left aligned and single spaced. Preferred border format: top border line and bottom border line.
+% %\rule{\columnwidth}{1pt}
+% %\end{listing}
+
+% Text.
+
+% Text.
+
+% \subsection{Formatting of Mathematical Components}
+
+% This is the example 1 of equation:
+% \begin{linenomath}
+% \begin{equation}
+% a = 1,
+% \end{equation}
+% \end{linenomath}
+% the text following an equation need not be a new paragraph. Please punctuate equations as regular text.
+% %% If the documentclass option "submit" is chosen, please insert a blank line before and after any math environment (equation and eqnarray environments). This ensures correct linenumbering. The blank line should be removed when the documentclass option is changed to "accept" because the text following an equation should not be a new paragraph.
+
+% This is the example 2 of equation:
+% %\isPreprints{}{% This command is only used for ``preprints''.
+% \begin{adjustwidth}{-\extralength}{0cm}
+% %} % If the paper is ``preprints'', please uncomment this parenthesis.
+% \begin{equation}
+% a = b + c + d + e + f + g + h + i + j + k + l + m + n + o + p + q + r + s + t + u + v + w + x + y + z
+% \end{equation}
+% %\isPreprints{}{% This command is only used for ``preprints''.
+% \end{adjustwidth}
+% %} % If the paper is ``preprints'', please uncomment this parenthesis.
+
+%% Example of a page in landscape format (with table and table footnote).
+%\startlandscape
+%\begin{table}[H] %% Table in wide page
+%%\isPreprints{\centering}{} % This command is only used for ``preprints''.
+%\caption{This is a very wide table.\label{tab3}}
+%	\begin{tabularx}{\textwidth}{CCCC}
+%		\toprule
+%		\textbf{Title 1}	& \textbf{Title 2}	& \textbf{Title 3}	& \textbf{Title 4}\\
+%		\midrule
+%		Entry 1		& Data			& Data			& This cell has some longer content that runs over two lines.\\
+%		Entry 2		& Data			& Data			& Data\textsuperscript{1}\\
+%		\bottomrule
+%	\end{tabularx}
+%%\isPreprints{}{% This command is only used for ``preprints''.
+%	\begin{adjustwidth}{+\extralength}{0cm}
+%%} % If the paper is ``preprints'', please uncomment this parenthesis.
+%		\noindent\footnotesize{\textsuperscript{1} This is a table footnote.}
+%%\isPreprints{}{% This command is only used for ``preprints''.
+%	\end{adjustwidth}
+%%} % If the paper is ``preprints'', please uncomment this parenthesis.
+%\end{table}
+%\finishlandscape
+
+% Please punctuate equations as regular text. Theorem-type environments (including propositions, lemmas, corollaries etc.) can be formatted as follows:
+% %% Example of a theorem:
+% \begin{Theorem}
+% Example text of a theorem.
+% \end{Theorem}
+
+% The text continues here. Proofs must be formatted as follows:
+
+% %% Example of a proof:
+% \begin{proof}[Proof of Theorem 1]
+% Text of the proof. Note that the phrase ``of Theorem 1'' is optional if it is clear which theorem is being referred to.
+% \end{proof}
+% The text continues here.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Discussion}
+
+    The results support the central hypothesis of this work: for online
+    multi-robot logistics, the computational bottleneck of integrated task
+    allocation and motion planning can be shifted — and partly removed — by
+    choosing the right abstraction at each level of the stack. At the
+    allocation level, the BFS-MAS topological graph reduced per-query
+    path-computation time by two orders of magnitude relative to grid-based
+    A$^\star$ (298.3~ms to 2.08~ms on average), while inflating estimated
+    travel costs by 21\%. This trade-off is favorable for
+    MRTA precisely because allocation decisions depend on the \emph{ranking}
+    of candidate routes rather than on their exact metric cost: as long as
+    the topological distances preserve the ordering of alternatives, the
+    induced allocations remain near-optimal while becoming cheap enough to
+    recompute at every task arrival.
+    
+    At the trajectory level, the two benchmarks consistently favor the
+    rolling formulation. Rolling-CHOMP completed more tasks than batch
+    multi-CHOMP at every fleet size tested (Table~\ref{table:fleet_size_tasks})
+    and across all three task-distribution scenarios
+    (Table~\ref{table:task_distribution}), with an overall reduction in
+    average completion time of approximately 32\% and fewer incomplete
+    tasks, at no measurable cost in inter-robot clearance
+    (Figure~\ref{fig:distance_comparison_over_time}). These results
+    support the central design claim of this work: for online fleet
+    coordination, continuously maintaining a warm-started trajectory
+    window anchored to the measured robot states performed better in the evaluated simulation scenarios instead of re-optimizing from scratch whenever the task set or the environment
+    changes. The advantage is most pronounced for small fleets, where
+    longer per-robot task queues make frequent re-optimization necessary,
+    and persists at six robots, where the inter-robot interference term
+    $J_{\mathrm{c}}$ couples all trajectories. Because both variants shared
+    the same allocator, cost matrices, and optimizer parameters
+    (Table~\ref{table:chomp_params}), the improvement can be attributed to
+    the windowing mechanism itself rather than to tuning differences.
+    
+\section{Conclusions}
+
+    This paper presented ROTOTILLER, an online framework that couples
+    centralized multi-robot task allocation with rolling-horizon,
+    optimization-based fleet trajectory maintenance. By computing
+    allocation costs on a BFS-MAS topological graph instead of the metric
+    occupancy map, the framework reduced per-query cost evaluation from
+    298.3~ms to 2.08~ms, a $143\times$ speedup, at the price of an average path-cost increase of approximately 21\%, making frequent
+    cost-matrix rebuilds practical in large indoor environments. By
+    warm-starting multi-CHOMP from a shifted, re-anchored trajectory
+    window, rolling-CHOMP consistently outperformed batch multi-CHOMP
+    across fleet sizes and task distributions, completing more tasks with
+    an overall reduction of approximately 32\% in average completion time
+    while preserving inter-robot clearance, and running within the
+    real-time budget on both high-performance and edge hardware.
+    The full stack is released as an open-source ROS~2 package with
+    reproducible, seeded simulation benchmarks. Future work will address
+    real-robot validation, evaluation across diverse floor plans, scalable
+    route search for long task sequences, and dynamic-obstacle-aware cost
+    fields.
+    
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{6pt} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% optional
+%\supplementary{The following supporting information can be downloaded at:  \linksupplementary{s1}, Figure S1: title; Table S1: title; Video S1: title.}
+
+% Only for journal Methods and Protocols:
+% If you wish to submit a video article, please do so with any other supplementary material.
+% \supplementary{The following supporting information can be downloaded at: \linksupplementary{s1}, Figure S1: title; Table S1: title; Video S1: title. A supporting video article is available at doi: link.}
+
+% Only used for preprtints:
+% \supplementary{The following supporting information can be downloaded at the website of this paper posted on \href{https://www.preprints.org/}{Preprints.org}.}
+
+% Only for journal Hardware:
+% If you wish to submit a video article, please do so with any other supplementary material.
+% \supplementary{The following supporting information can be downloaded at: \linksupplementary{s1}, Figure S1: title; Table S1: title; Video S1: title.\vspace{6pt}\\
+%\begin{tabularx}{\textwidth}{lll}
+%\toprule
+%\textbf{Name} & \textbf{Type} & \textbf{Description} \\
+%\midrule
+%S1 & Python script (.py) & Script of python source code used in XX \\
+%S2 & Text (.txt) & Script of modelling code used to make Figure X \\
+%S3 & Text (.txt) & Raw data from experiment X \\
+%S4 & Video (.mp4) & Video demonstrating the hardware in use \\
+%... & ... & ... \\
+%\bottomrule
+%\end{tabularx}
+%}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\authorcontributions{Conceptualization, methodology, software, validation, writing---first draft, Filippo Guarda; writing---review and editing, supervision, Gianluca Palli. All authors have read and agreed to the published version of the manuscript.}
+
+\funding{This research is funded by the European Union – NextGenerationEU. Views and opinions expressed are however those of the author only and do not necessarily reflect those of the European Union or the European Commission. Neither the European Union nor the European Commission can be held responsible for them.}
+\acknowledgments{Filippo Guarda and Gianluca Palli are with DEI - Department of Electrical, Electronic and Information Engineering, University of Bologna,  Viale Risorgimento 2, 40136 Bologna, Italy.
+During the preparation of this manuscript, the authors used Kimi K3.0 for the purposes of readability and grammar correction. The authors have reviewed and edited the output and take full responsibility for the content of this publication.}
+
+
+\dataavailability{The ROTOTILLER source code, the Gazebo hospital-like simulation environments, and the scripts and seeds required to reproduce all experiments are available at \url{https://github.com/FilippoGuarda/ROS2_multi_robot_sim}, in particular the full ROTOTILLER stack is available at \url{https://github.com/FilippoGuarda/rototiller}.}
+
+%\durcstatement{Current research is limited to the [please insert a specific academic field, e.g., XXX], which is beneficial [share benefits and/or primary use] and does not pose a threat to public health or national security. Authors acknowledge the dual-use potential of the research involving xxx and confirm that all necessary precautions have been taken to prevent potential misuse. As an ethical responsibility, authors strictly adhere to relevant national and international laws about DURC. Authors advocate for responsible deployment, ethical considerations, regulatory compliance, and transparent reporting to mitigate misuse risks and foster beneficial outcomes.}
+
+% Only for journal Nursing Reports
+%\publicinvolvement{Please describe how the public (patients, consumers, carers) were involved in the research. Consider reporting against the GRIPP2 (Guidance for Reporting Involvement of Patients and the Public) checklist. If the public were not involved in any aspect of the research add: ``No public involvement in any aspect of this research''.}
+%
+%% Only for journal Nursing Reports
+%\guidelinesstandards{Please add a statement indicating which reporting guideline was used when drafting the report. For example, ``This manuscript was drafted against the XXX (the full name of reporting guidelines and citation) for XXX (type of research) research''. A complete list of reporting guidelines can be accessed via the equator network: \url{https://www.equator-network.org/}.}
+%
+%% Only for journal Nursing Reports
+%\useofartificialintelligence{Please describe in detail any and all uses of artificial intelligence (AI) or AI-assisted tools used in the preparation of the manuscript. This may include, but is not limited to, language translation, language editing and grammar, or generating text. Alternatively, please state that “AI or AI-assisted tools were not used in drafting any aspect of this manuscript”.}
+
+
+
+\conflictsofinterest{The authors declare no conflicts of interest.} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Optional
+
+%% Only for journal Encyclopedia
+%\entrylink{The Link to this entry published on the encyclopedia platform.}
+
+\abbreviations{Abbreviations}{
+The following abbreviations are used in this manuscript:
+\\
+
+\noindent
+\begin{tabular}{@{}ll}
+MRTA & Multi-Robot Task Allocation\\
+MRPP & Multi-Robot Path Planning\\
+MAPF & Multi-Agent Path Finding\\
+ITAPP & Integrated Task Allocation and Path Planning\\
+CHOMP & Covariant Hamiltonian Optimization for Motion Planning\\
+BFS-MAS & Breadth-First Search Medial-Axis Skeleton\\
+ROS & Robot Operating System\\
+SLAM & Simultaneous Localization and Mapping\\
+AMR & Autonomous Mobile Robot\\
+BIM & Building Information Model
+\end{tabular}
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Optional
+\appendixtitles{yes} % Leave argument "no" if all appendix headings stay EMPTY (then no dot is printed after "Appendix A"). If the appendix sections contain a heading then change the argument to "yes".
+\appendixstart
+\appendix
+\section[\appendixname~\thesection]{ ~The BFS-MAS Algorithm}
+\label{appendix:BFS_MAS}
+
+
+BFS-MAS uses Breadth-First Search (BFS) to traverse the pixel skeleton
+extracted from the occupancy map with efficient binary operations.
+
+  The pipeline follows four phases:
+  \begin{itemize}
+    \item[1] Binary map pre-processing
+
+    \item[2] Seeding of large free spaces on the occupancy grid for lattice forming
+
+    \item[3] BFS graph generation via wavefront propagation from intersections and endpoints
+
+    \item[4] Entrance point detection via local minima of distance transform values on the         skeleton pixels, with clustering of closely connected neighbors
+  \end{itemize}
+
+
+
+  \subsection{Binary map pre-processing}
+
+  The foundational stage of our pipeline employs a trio of established image processing
+  techniques: the distance transform, skeletonization, and intersection
+  detection. First, we compute the Euclidean distance transform of the binary
+  map, which is crucial for our subsequent distance-based propagation algorithm.
+  
+  Concurrently, we extract the medial axis of the free space via morphological skeletonization
+  to produce a one-pixel-wide representation of the environment's topology.
+  To identify starting intersection and endpoint nodes, we perform a robust
+  junction and endpoint detection on the skeleton image. Instead of merely counting
+  neighbors, which can be sensitive to noise, we implement a template-matching strategy
+  using binary\_hit\_or\_miss functions. We define a comprehensive set of 3x3
+  binary templates for various junction types ('T', 'Y', 'X', etc.) and apply
+  them at multiple rotations (0, 90, 180, and 270 degrees). Whenever a template
+  matches the skeleton morphology, its center pixel is added to the intersection
+  group. Endpoints are defined as skeleton pixels with exactly one skeleton neighbor and added to the queue.
+  This approach provides superior accuracy in identifying the true
+  topological structure of the skeleton by explicitly recognizing junction
+  patterns, forming a reliable set of initial nodes for graph construction.
+
+
+  \subsection{Breadth-First Search Graph Generation}
+
+    We construct the topological graph via a novel multi-source Breadth-First
+    Search (BFS) that propagates simultaneous wavefronts from all intersection
+    and endpoint nodes detected on the skeleton. The core
+    contribution of this formulation is the assignment of a monotonically
+    increasing propagation weight to each wavefront cell, which encodes the
+    accumulated path length along the skeleton and allows edge weights to be
+    computed directly during traversal, without requiring a subsequent
+    post-processing pass.
+    
+    The algorithm proceeds as follows. Let $\mathcal{P} = \{p_1, p_2, \dots,
+    p_k\}$ denote the set of seed nodes, i.e., all detected intersections and
+    endpoints. A FIFO queue $Q$ is initialized by inserting each $p_i \in
+    \mathcal{P}$ with a unique identifier $\text{id}(p_i)$ and weight $w = 0$.
+    At each iteration, the front element $v$ is dequeued and its 8-connected
+    neighborhood $\mathcal{N}_8(v)$ is examined. For each neighbor $n \in
+    \mathcal{N}_8(v)$ lying on the skeleton, two cases are distinguished:
+    
+    \begin{enumerate}
+        \item \textbf{Unclaimed cell:} $n$ has not yet been visited. It is
+        enqueued with the parent identifier $\text{id}(v)$ and weight
+        $w(n) = w(v) + w_s$. Where: 
+
+        \begin{equation*}
+            w_s = 
+            \begin{cases}
+                1, ~ \text{for horizontal and vertical neighbors} \\
+                2, ~ \text{for diagonal neighbors}
+            
+            \end{cases}
+        \end{equation*}
+    
+        \item \textbf{Claimed cell:} $n$ has already been assigned to a
+        wavefront with identifier $\text{id}(n)$. If $\text{id}(n) \neq
+        \text{id}(v)$, the two wavefronts originate from distinct seed nodes,
+        and an edge $e = (\text{root}(v),\, \text{root}(n))$ is created in
+        $G$ with weight $w_e = w(v) + w(n) + 1$. If $\text{id}(n) =
+        \text{id}(v)$, the cells belong to the same wavefront and no edge is
+        generated.
+    \end{enumerate}
+    
+    The procedure terminates when $Q$ is empty, at which point all skeleton
+    cells have been claimed and all edges between adjacent seed nodes have been
+    recorded. The resulting graph $G = (\mathcal{P}, E)$ represents
+    the topological structure of the environment skeleton, with edge weights
+    proportional to the geodesic distance along the skeleton between connected
+    nodes.
+
+\begin{figure}[H]
+%\isPreprints{}{% This command is only used for ``preprints''.
+
+\centering
+%} % If the paper is ``preprints'', please uncomment this parenthesis.
+\subfloat[\centering]{\includegraphics[width=0.5\linewidth]{Images/BFS-weight.png}}
+%\hfill
+\subfloat[\centering]{\includegraphics[width=0.5\linewidth]{Images/BFS-MAS.png}}
+%\isPreprints{}{% This command is only used for ``preprints''.
+
+%} % If the paper is ``preprints'', please uncomment this parenthesis.
+\caption{ \textbf{a}) BFS graph generation. Wavefront propagation is used to efficiently create edges between nodes, with weights approximating the skeleton-constrained geodesic distance between adjacent topological nodes.\\
+    \textbf{b}) Complete BFS-MAS graph generation process.
+    The optional functions provide additional coverage of the underlying map (seeding, entrance detection) and cluster redundant nodes to reduce the search space.\label{Afig:BFS_MAS}}
+\end{figure} 
+
+
+  \subsection{Free Space Seeding}
+  In order to increase coverage in large empty spaces, we developed a technique to generate a lattice similar to meshing. This is achieved by distributing "virtual obstacles" in 
+  areas that are further away from real obstacles than a selected distance (twice the radius of a robot footprint in our case). Doing this forces the skeletonization to cover the map in a different way depending on the seeding method, which can be either done by spreading single obstacle points on the occupancy grid, or by tiling preformed occupancy matrices.
+  This method provides two main benefits:
+  First, it is a very lightweight procedure, which can be implemented via efficient libraries like OpenCV, only increasing the computational time linearly with the increase of the pixels from the newly generated skeleton.
+  Second, it drastically increases graph coverage of the map, which is useful in applications where 
+  the snapping distance from the center of a freely-navigating AMR must be as short as possible. Moreover, the resulting graph paths used for cost-matrix construction better approximate the grid-based A* paths.
+
+
+  \subsection{Graph Clustering}
+
+  Clustering is another optional step in the pipeline: to reduce topological
+  complexity, nodes are clustered by proximity. Nodes within a specified distance
+  threshold are grouped, and each cluster is contracted into a single new node
+  at its center of mass which is subsequently snapped back to the closest point on
+  the skeleton. Connections with nodes outside of the cluster are then re-established via pathfinding along the skeleton from the newly created node, effectively pruning redundant nodes that arise from noisy skeleton junctions.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\isPreprints{}{% This command is only used for ``preprints''.
+\begin{adjustwidth}{-\extralength}{0cm}
+%} % If the paper is ``preprints'', please uncomment this parenthesis.
+%\printendnotes[custom] % Un-comment to print a list of endnotes
+
+\reftitle{References}
+
+% Please provide either the correct journal abbreviation (e.g. according to the “List of Title Word Abbreviations” http://www.issn.org/services/online-services/access-to-the-ltwa/) or the full name of the journal.
+% Citations and References in Supplementary files are permitted provided that they also appear in the reference list here. 
+
+%=====================================
+% References, variant A: external bibliography
+%=====================================
+\bibliography{Definitions/sliding_CHOMP}
+{}
+
+% If authors have biography, please use the format below
+%\section*{Short Biography of Authors}
+%\bio
+%{\raisebox{-0.35cm}{\includegraphics[width=3.5cm,height=5.3cm,clip,keepaspectratio]{Definitions/author1.pdf}}}
+%{\textbf{Firstname Lastname} Biography of first author}
+%
+%\bio
+%{\raisebox{-0.35cm}{\includegraphics[width=3.5cm,height=5.3cm,clip,keepaspectratio]{Definitions/author2.jpg}}}
+%{\textbf{Firstname Lastname} Biography of second author}
+
+% For the MDPI journals use author-date citation, please follow the formatting guidelines on http://www.mdpi.com/authors/references
+% To cite two works by the same author: \citeauthor{ref-journal-1a} (\citeyear{ref-journal-1a}, \citeyear{ref-journal-1b}). This produces: Whittaker (1967, 1975)
+% To cite two works by the same author with specific pages: \citeauthor{ref-journal-3a} (\citeyear{ref-journal-3a}, p. 328; \citeyear{ref-journal-3b}, p.475). This produces: Wong (1999, p. 328; 2000, p. 475)
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% for journal Sci
+%\reviewreports{\\
+%Reviewer 1 comments and authors’ response\\
+%Reviewer 2 comments and authors’ response\\
+%Reviewer 3 comments and authors’ response
+%}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\PublishersNote{}
+%\isPreprints{}{% This command is only used for ``preprints''.
+\end{adjustwidth}
+%} % If the paper is ``preprints'', please uncomment this parenthesis.
+\end{document}
+

@@ -15,12 +15,12 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
 plt.rcParams.update({
-    "font.size": 14,
-    "axes.titlesize": 16,
-    "axes.labelsize": 14,
+    "font.size": 18,
+    "axes.titlesize": 18,
+    "axes.labelsize": 18,
     "xtick.labelsize": 12,
     "ytick.labelsize": 12,
-    "legend.fontsize": 12,
+    "legend.fontsize": 18,
     "figure.titlesize": 18,
 })
 
@@ -169,7 +169,7 @@ def plot_panel(metrics, specs, title, csv_name, png_name):
     fig.tight_layout(rect=(0, 0.10, 1, 0.97))
 
     OUT_DIR.mkdir(exist_ok=True)
-    fig.savefig(OUT_DIR / png_name, dpi=220, bbox_inches="tight")
+    fig.savefig(OUT_DIR / png_name, dpi=600, bbox_inches="tight")
     plt.close(fig)
     if tidy:
         pd.concat(tidy, ignore_index=True).to_csv(OUT_DIR / csv_name, index=False)
