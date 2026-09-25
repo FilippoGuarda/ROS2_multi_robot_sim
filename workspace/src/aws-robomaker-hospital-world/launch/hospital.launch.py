@@ -47,20 +47,20 @@ def generate_launch_description():
     ld.add_action(launch_gazebo)
 
 
-    # obstacle_spawner = Node(
-    #     package='multi_robot_sim',
-    #     executable='moving_obstacle_spawner.py',
-    #     output='screen',
-    #     parameters=[{
-    #         'use_sim_time': True,
-    #         'waypoint_file': os.path.join(multi_robot_sim_dir, 'config',
-    #                                     'humans_waypoint_config.yaml'),
-    #         'linear_speed': 0.4,
-    #         'radius': 0.3,
-    #         'height': 1.0,
-    #     }]
-    # )
-    # ld.add_action(TimerAction(period=10.0, actions=[obstacle_spawner]))
+    obstacle_spawner = Node(
+        package='multi_robot_sim',
+        executable='moving_obstacle_spawner.py',
+        output='screen',
+        parameters=[{
+            'use_sim_time': True,
+            'waypoint_file': os.path.join(multi_robot_sim_dir, 'config',
+                                        'humans_waypoint_config.yaml'),
+            'linear_speed': 0.4,
+            'radius': 0.3,
+            'height': 1.0,
+        }]
+    )
+    ld.add_action(TimerAction(period=10.0, actions=[obstacle_spawner]))
 
 
     # WARNING! OLD VERSION OF GAZEBO, SO THESE ACTORS DO NOT HAVE COLLISIONS FOR THE LIDAR DETECTION!

@@ -1,0 +1,22 @@
+timestamp,run_id,task_id,robot_id,event,status,allocation_cost,duration,path,collision_flag,message
+17.000,original,task_001,robot_2,ASSIGNED,OK,5.164,,stationa3,0,Task assigned to robot
+24.000,original,task_002,robot_1,ASSIGNED,OK,12.097,,stationb1->stationa1,0,Task assigned to robot
+29.000,original,task_003,robot_6,ASSIGNED,OK,19.638,,stationb2,0,Task assigned to robot
+35.000,original,task_001,robot_2,COMPLETED,OK,5.164,18.000,stationa3,0,Task executed successfully
+50.010,original,task_007,robot_5,ASSIGNED,OK,3.436,,stationa4,0,Task assigned to robot
+53.000,original,task_008,robot_2,ASSIGNED,OK,6.420,,stationc2->stationa3,0,Task assigned to robot
+67.000,original,task_007,robot_5,COMPLETED,OK,3.436,16.990,stationa4,0,Task executed successfully
+72.000,original,task_003,robot_6,COMPLETED,OK,19.638,43.000,stationb2,0,Task executed successfully
+72.000,original,task_012,robot_6,ASSIGNED,OK,2.177,,stationc1->stationb2,0,Task assigned to robot
+77.000,original,task_013,robot_4,ASSIGNED,OK,41.971,,stationb1->stationa2,0,Task assigned to robot
+79.000,original,task_008,robot_2,COMPLETED,OK,6.420,26.000,stationc2->stationa3,1,Task executed successfully
+80.000,original,task_002,robot_1,COMPLETED,OK,12.097,56.000,stationb1->stationa1,0,Task executed successfully
+83.000,original,task_010,robot_1,ASSIGNED,OK,2.631,,stationa1->stationb2,0,Task assigned to robot
+83.000,original,task_004,robot_3,ASSIGNED,OK,20.402,,stationc2->stationb2,0,Task assigned to robot
+83.000,original,task_005,robot_2,ASSIGNED,OK,21.281,,stationb2,0,Task assigned to robot
+83.000,original,task_014,robot_5,ASSIGNED,OK,1.115,,stationc3,0,Task assigned to robot
+94.000,original,task_014,robot_5,COMPLETED,OK,1.115,11.000,stationc3,0,Task executed successfully
+119.000,original,task_009,robot_5,ASSIGNED,OK,32.833,,stationc4->stationb1,0,Task assigned to robot
+144.000,original,task_005,robot_2,COMPLETED,OK,21.281,61.000,stationb2,1,Task executed successfully
+171.000,original,task_004,robot_3,COMPLETED,OK,20.402,88.000,stationc2->stationb2,1,Task executed successfully
+256.000,original,park_3,robot_3,COMPLETED,OK,0.000,85.000,stationp3,1,Task executed successfully

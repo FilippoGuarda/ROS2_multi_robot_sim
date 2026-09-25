@@ -183,6 +183,11 @@ def generate_launch_description():
         default_value=os.path.join(mrgc_pkg_dir, 'config', 'multi_robot_costmap.yaml'),
         description='Path to config file'
     )
+
+    declare_input_file = DeclareLaunchArgument(
+                'input_file',
+                default_value=os.path.join(multi_robot_sim_dir, 'config', 'robot_setup_6.json'),
+                description='Scenario JSON with robot start positions')
     
     # Set environment variable for TurtleBot3
     env_cmd = SetEnvironmentVariable(name='TURTLEBOT3_MODEL', value='waffle')
@@ -248,6 +253,7 @@ def generate_launch_description():
     ld.add_action(declare_use_rviz_cmd)
     ld.add_action(declare_use_simulator_cmd)
     ld.add_action(declare_headless_cmd)
+    ld.add_action(declare_input_file)
     ld.add_action(declare_mrgc_config_file_cmd)
     
     # Add environment variable

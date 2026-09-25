@@ -74,5 +74,12 @@
         "valarray": "cpp",
         "variant": "cpp"
     },
-    "cmake.ignoreCMakeListsMissing": true
+    "cmake.ignoreCMakeListsMissing": true,
+    "latex-workshop.formatting.latexindent.args": [
+        "-c",
+        "%DIR%",
+        "%DOC%"
+    ],
+    "editor.formatOnSave": true,
+    "latex-workshop.latexindent.configFile": "%DIR%/indentconfig.yaml"
 }

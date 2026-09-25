@@ -1,0 +1,33 @@
+timestamp,run_id,task_id,robot_id,event,status,allocation_cost,duration,path,collision_flag,message
+27.000,reactive,task_001,robot_1,ASSIGNED,OK,33.897,,stationa3->stationb2,0,Task assigned to robot
+29.000,reactive,task_002,robot_2,ASSIGNED,OK,3.870,,stationb2,0,Task assigned to robot
+36.000,reactive,task_003,robot_6,ASSIGNED,OK,18.688,,stationa1,0,Task assigned to robot
+41.000,reactive,task_004,robot_5,ASSIGNED,OK,31.377,,stationa2,0,Task assigned to robot
+43.000,reactive,task_005,robot_4,ASSIGNED,OK,32.385,,stationa4,0,Task assigned to robot
+44.000,reactive,task_002,robot_2,COMPLETED,OK,3.870,15.000,stationb2,0,Task executed successfully
+49.000,reactive,task_006,robot_2,ASSIGNED,OK,12.045,,stationc4,0,Task assigned to robot
+59.000,reactive,task_008,robot_3,ASSIGNED,OK,63.807,,stationa3->stationc3,0,Task assigned to robot
+77.000,reactive,task_003,robot_6,COMPLETED,OK,18.688,41.000,stationa1,0,Task executed successfully
+77.000,reactive,task_011,robot_6,ASSIGNED,OK,39.082,,stationc3->stationb1,0,Task assigned to robot
+78.000,reactive,task_006,robot_2,COMPLETED,OK,12.045,29.000,stationc4,0,Task executed successfully
+78.000,reactive,task_012,robot_2,ASSIGNED,OK,24.991,,stationb1->stationc4,0,Task assigned to robot
+108.000,reactive,task_004,robot_5,COMPLETED,OK,31.377,67.000,stationa2,1,Task executed successfully
+108.000,reactive,task_009,robot_5,ASSIGNED,OK,0.177,,stationa2,0,Task assigned to robot
+112.000,reactive,task_009,robot_5,COMPLETED,OK,0.177,4.000,stationa2,0,Task executed successfully
+112.000,reactive,task_010,robot_5,ASSIGNED,OK,26.558,,stationa2->stationc2,0,Task assigned to robot
+126.000,reactive,task_005,robot_4,COMPLETED,OK,32.385,83.000,stationa4,1,Task executed successfully
+126.000,reactive,task_013,robot_4,ASSIGNED,OK,0.079,,stationa4,0,Task assigned to robot
+130.000,reactive,task_001,robot_1,COMPLETED,OK,33.897,103.000,stationa3->stationb2,1,Task executed successfully
+130.000,reactive,task_013,robot_4,COMPLETED,OK,0.079,4.000,stationa4,0,Task executed successfully
+130.000,reactive,task_007,robot_4,ASSIGNED,OK,0.079,,stationa4,0,Task assigned to robot
+130.000,reactive,task_015,robot_1,ASSIGNED,OK,15.363,,stationc1,0,Task assigned to robot
+134.000,reactive,task_007,robot_4,COMPLETED,OK,0.079,4.000,stationa4,0,Task executed successfully
+147.000,reactive,task_014,robot_4,ASSIGNED,OK,46.761,,stationc3->stationb2,0,Task assigned to robot
+168.000,reactive,task_015,robot_1,COMPLETED,OK,15.363,38.000,stationc1,1,Task executed successfully
+177.000,reactive,task_011,robot_6,COMPLETED,OK,39.082,100.000,stationc3->stationb1,1,Task executed successfully
+206.000,reactive,task_010,robot_5,COMPLETED,OK,26.558,94.000,stationa2->stationc2,1,Task executed successfully
+239.000,reactive,park_6,robot_6,COMPLETED,OK,0.000,62.000,stationp6,0,Task executed successfully
+263.000,reactive,task_014,robot_4,COMPLETED,OK,46.761,116.000,stationc3->stationb2,1,Task executed successfully
+265.000,reactive,park_1,robot_1,COMPLETED,OK,0.000,97.000,stationp1,1,Task executed successfully
+294.000,reactive,task_008,robot_3,COMPLETED,OK,63.807,235.000,stationa3->stationc3,1,Task executed successfully
+295.000,reactive,park_5,robot_5,COMPLETED,OK,0.000,89.000,stationp5,1,Task executed successfully

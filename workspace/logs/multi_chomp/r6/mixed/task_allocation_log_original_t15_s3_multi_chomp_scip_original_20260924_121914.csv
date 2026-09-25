@@ -1,0 +1,9 @@
+timestamp,run_id,task_id,robot_id,event,status,allocation_cost,duration,path,collision_flag,message
+17.000,original,task_001,robot_2,ASSIGNED,OK,7.629,,stationc2,0,Task assigned to robot
+21.000,original,task_002,robot_6,ASSIGNED,OK,8.478,,stationc3->stationa4,0,Task assigned to robot
+28.000,original,task_003,robot_1,ASSIGNED,OK,10.829,,stationb1->stationa1,0,Task assigned to robot
+35.000,original,task_004,robot_5,ASSIGNED,OK,33.260,,stationb2->stationa1,0,Task assigned to robot
+37.000,original,task_005,robot_4,ASSIGNED,OK,35.909,,stationc1->stationa1,0,Task assigned to robot
+45.000,original,task_001,robot_2,COMPLETED,OK,7.629,28.000,stationc2,0,Task executed successfully
+57.000,original,task_009,robot_3,ASSIGNED,OK,10.559,,stationa3->stationc2,0,Task assigned to robot
+81.000,original,task_013,robot_2,ASSIGNED,OK,27.855,,stationc4,0,Task assigned to robot

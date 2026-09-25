@@ -1,0 +1,37 @@
+timestamp,run_id,task_id,robot_id,event,status,allocation_cost,duration,path,collision_flag,message
+35.000,ours,task_001,robot_2,ASSIGNED,OK,5.164,,stationa3,0,Task assigned to robot
+42.000,ours,task_002,robot_1,ASSIGNED,OK,10.926,,stationb1->stationa1,0,Task assigned to robot
+47.000,ours,task_003,robot_6,ASSIGNED,OK,19.149,,stationb2,0,Task assigned to robot
+52.020,ours,task_001,robot_2,COMPLETED,OK,5.164,17.020,stationa3,0,Task executed successfully
+68.000,ours,task_007,robot_5,ASSIGNED,OK,4.336,,stationa4,0,Task assigned to robot
+71.000,ours,task_008,robot_2,ASSIGNED,OK,8.554,,stationc2->stationa3,0,Task assigned to robot
+72.000,ours,task_006,robot_4,ASSIGNED,OK,49.855,,stationb1->stationa3,0,Task assigned to robot
+75.000,ours,task_002,robot_1,COMPLETED,OK,10.926,33.000,stationb1->stationa1,0,Task executed successfully
+83.000,ours,task_007,robot_5,COMPLETED,OK,4.336,15.000,stationa4,0,Task executed successfully
+87.000,ours,task_003,robot_6,COMPLETED,OK,19.149,40.000,stationb2,0,Task executed successfully
+87.000,ours,task_009,robot_6,ASSIGNED,OK,2.446,,stationc1->stationb2,0,Task assigned to robot
+91.000,ours,task_012,robot_3,ASSIGNED,OK,19.716,,stationc2->stationb2,0,Task assigned to robot
+91.000,ours,task_010,robot_1,ASSIGNED,OK,7.960,,stationa1->stationb2,0,Task assigned to robot
+91.000,ours,task_004,robot_5,ASSIGNED,OK,26.793,,stationc4->stationb2,0,Task assigned to robot
+98.000,ours,task_008,robot_2,COMPLETED,OK,8.554,27.000,stationc2->stationa3,1,Task executed successfully
+99.000,ours,task_009,robot_6,COMPLETED,OK,2.446,12.000,stationc1->stationb2,0,Task executed successfully
+99.000,ours,task_013,robot_6,ASSIGNED,OK,23.125,,stationb2->stationa2,0,Task assigned to robot
+100.000,ours,task_014,robot_2,ASSIGNED,OK,14.150,,stationc3,0,Task assigned to robot
+120.000,ours,task_010,robot_1,COMPLETED,OK,7.960,29.000,stationa1->stationb2,0,Task executed successfully
+120.000,ours,task_005,robot_1,ASSIGNED,OK,0.146,,stationb2,0,Task assigned to robot
+124.000,ours,task_005,robot_1,COMPLETED,OK,0.146,4.000,stationb2,0,Task executed successfully
+124.000,ours,task_015,robot_1,ASSIGNED,OK,18.828,,stationb2->stationc2,0,Task assigned to robot
+138.000,ours,task_014,robot_2,COMPLETED,OK,14.150,38.000,stationc3,0,Task executed successfully
+138.000,ours,task_011,robot_2,ASSIGNED,OK,26.472,,stationb1,0,Task assigned to robot
+145.000,ours,task_012,robot_3,COMPLETED,OK,19.716,54.000,stationc2->stationb2,1,Task executed successfully
+153.000,ours,task_013,robot_6,COMPLETED,OK,23.125,54.000,stationb2->stationa2,1,Task executed successfully
+162.000,ours,task_004,robot_5,COMPLETED,OK,26.793,71.000,stationc4->stationb2,0,Task executed successfully
+177.000,ours,park_3,robot_3,COMPLETED,OK,0.000,32.000,stationp3,0,Task executed successfully
+183.000,ours,task_015,robot_1,COMPLETED,OK,18.828,59.000,stationb2->stationc2,1,Task executed successfully
+184.000,ours,task_006,robot_4,COMPLETED,OK,49.855,112.000,stationb1->stationa3,1,Task executed successfully
+196.000,ours,park_5,robot_5,COMPLETED,OK,0.000,34.000,stationp5,0,Task executed successfully
+199.000,ours,task_011,robot_2,COMPLETED,OK,26.472,61.000,stationb1,0,Task executed successfully
+221.000,ours,park_6,robot_6,COMPLETED,OK,0.000,68.000,stationp6,1,Task executed successfully
+238.000,ours,park_2,robot_2,COMPLETED,OK,0.000,39.000,stationp2,0,Task executed successfully
+249.000,ours,park_4,robot_4,COMPLETED,OK,0.000,65.000,stationp4,1,Task executed successfully
+303.000,ours,park_1,robot_1,COMPLETED,OK,0.000,120.000,stationp1,1,Task executed successfully
