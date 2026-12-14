@@ -4,7 +4,7 @@ project(multi_robot_sim)
 find_package(ament_cmake REQUIRED)
 
 # this needed to tell colcon to place launch files in the share folder
-install(DIRECTORY launch scripts worlds config urdf
+install(DIRECTORY launch scripts worlds config urdf meshes
   DESTINATION share/${PROJECT_NAME}
   PATTERN "*:Zone.Identifier" EXCLUDE
   PATTERN "__pycache__" EXCLUDE

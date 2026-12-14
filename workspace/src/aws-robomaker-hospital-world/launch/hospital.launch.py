@@ -17,6 +17,7 @@ def generate_launch_description():
     multi_robot_sim_dir = get_package_share_directory('multi_robot_sim')
     world_file_name = "aws_hospital_no_humans.world"
     world = os.path.join(multi_robot_sim_dir, 'worlds', world_file_name)
+    gui_config = os.path.join(multi_robot_sim_dir, 'config', 'gazebo_gui.config')
 
 
     arguments = parse_arguments(sys.argv)
@@ -48,6 +49,7 @@ def generate_launch_description():
                 PythonExpression(
                     ["'-r -s --headless-rendering ' if '", headless,
                      "'.lower() == 'true' else '-r '"]),
+                '--gui-config ', gui_config, ' ',
                 world],
             'on_exit_shutdown': 'true',
         }.items(),
@@ -73,6 +75,8 @@ def generate_launch_description():
     ld.add_action(AppendEnvironmentVariable(
         'GZ_SIM_RESOURCE_PATH',
         os.path.dirname(get_package_share_directory('nav2_minimal_tb3_sim'))))
+    ld.add_action(AppendEnvironmentVariable(
+        'GZ_SIM_RESOURCE_PATH', os.path.dirname(multi_robot_sim_dir)))
     ld.add_action(launch_gazebo)
     ld.add_action(bridge)
 

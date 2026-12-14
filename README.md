@@ -36,7 +36,7 @@ docker exec -it fleet_simulator bash
 Inside the container, build the workspace and source it:
 ``` bash
 cd /home/workspace
-colcon build --symlink-install
+colcon build --cmake-args -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release --symlink-install
 source ~/.bashrc
 ```
 
