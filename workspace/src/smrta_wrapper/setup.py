@@ -19,7 +19,6 @@ setup(
     maintainer_email='filippo.guarda96@gmail.com',
     description='SMrTA wrapper for ROS2 multi-robot task allocation',
     license='Apache License 2.0',
-    tests_require=['pytest'],
     entry_points={
         'console_scripts': [
             'fleet_pos_aggregator = smrta_wrapper.fleet_pos_aggregator:main',

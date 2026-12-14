@@ -74,8 +74,7 @@ def generate_launch_description():
         'robot_base_frame': [namespace, '/base_footprint'], 
         'global_frame': [namespace, '/odom'],
         'topic': ['/', namespace, '/scan'],
-        'costmap_topic': [namespace, '/local_costmap/costmap_raw'],
-        'footprint_topic': [namespace, '/local_costmap/published_footprint'],
+        'local_frame': [namespace, '/odom'],
         'robot_namespace': namespace
     }
     

@@ -1,5 +1,7 @@
 # ROS2_multi_robot_sim
 
+Targets **ROS 2 Lyrical** (Ubuntu 26.04) with **Gazebo** (the `ros_gz` stack; Gazebo Classic is no longer used).
+
 # Warning!!
 Everything here is still a big work in progress, the project originally started from a fork of Victoria Tuck's [Multi Robot Task Allocation Stack](https://github.com/victoria-tuck/multi-robot-task-allocation-stack)! made specifically for WSL2 on windows.
 But now it is being reworked from the ground up since the use case is different and not completely compatible with the original project.
@@ -24,47 +26,42 @@ git submodule init
 git submodule update --recursive
 ```
 
-Then to build the environment, run
+Then, from the `docker` folder, build and start the container. The service builds
+`wsl.dockerfile`; on native Linux set `dockerfile: docker/ubuntu.dockerfile` in `docker-compose.yml`.
 ``` bash
-# For WSL2
-COMPOSE_PROFILES=wsl docker-compose up 
-# For Linux
-COMPOSE_PROFILES=linux docker-compose up 
-
-docker compose up -d
-docker exec -it multi-robot-task-allocation-stack-ros-1 bash
+docker compose up -d --build
+docker exec -it fleet_simulator bash
 ```
-from the highest level of the repository where `<service>` is `ubuntu` or `wsl` depending on your operating system.
 
-### Important
-
-SMRTA must be installed as a package, after cloning the repository, navigate into the SMRTA folder and 
+Inside the container, build the workspace and source it:
 ``` bash
-
-cd /home/workspace/src/SMrTA
-pip install -r requirements.txt
-# From the SMrTA folder 
-cd bitwuzla
-pip install .
-```
-
-Now, you have to first build the colcon (ROS2) workspace. Navigate to
-```
-cd /home/colcon_ws
+cd /home/workspace
 colcon build --symlink-install
-```
-Note sometimes ROS does not figure out package dependency order properly when multiple ROS packages are present. In this case, it may take multiple runs of colcon build to be successful. If one error is shown, after this step, you can still proceed successfully.
-
-Now source the installed packages with following command
-``` bash
 source ~/.bashrc
 ```
-Finally, to give docker environment permission to use graphics of hist machine, run the following command **from host machine**
+
+Finally, to give the container permission to use the graphics of the host machine, run the following **on the host**:
 ``` bash
 xhost +
 ```
 
+### SMrTa (optional)
+
+Only the SMT task assignment node (disabled in the launch files) needs SMrTa. Inside the container:
+``` bash
+cd /home/workspace/src/SMrTa
+pip install --break-system-packages -r requirements.txt .
+cd bitwuzla
+pip install --break-system-packages .
+```
+
 ## Running the Code
+
+Gazebo and the navigation stack can also be started together:
+```
+ros2 launch multi_robot_sim unified_sim_launch.py
+```
+Add `headless:=true use_rviz:=false` to run without any window.
 Then run the code in the following sequence. 
 
 1. To launch the gazebo environment with the robots inside it

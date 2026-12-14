@@ -7,34 +7,30 @@ pose exactly once through SpawnEntity.initial_pose.
 
 The models remain dynamic and collidable, while gravity, contact friction,
 and velocity damping are disabled. Motion is commanded through the Gazebo ROS
-planar-move plugin.
+velocity-control system.
 """
 
 import math
-import subprocess
+from functools import partial
 
 import yaml
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Pose, Twist
-from gazebo_msgs.msg import ModelStates
-from gazebo_msgs.srv import SpawnEntity
+from nav_msgs.msg import Odometry
+from ros_gz_interfaces.srv import SpawnEntity
 
 
 SDF_TEMPLATE = """<?xml version="1.0"?>
-<sdf version="1.6">0
+<sdf version="1.9">
   <model name="{name}">
     <static>false</static>
     <self_collide>false</self_collide>
     <allow_auto_disable>false</allow_auto_disable>
-    <gravity>false</gravity>
 
-    <!-- The world pose is supplied exactly once through SpawnEntity.initial_pose. -->
-    <pose>0 0 0 0 0 0</pose>
-
+    <!-- The world pose is supplied exactly once through the spawn request. -->
     <link name="link">
       <gravity>false</gravity>
-      <kinematic>false</kinematic>
 
       <inertial>
         <mass>{mass}</mass>
@@ -55,25 +51,13 @@ SDF_TEMPLATE = """<?xml version="1.0"?>
             <length>{height}</length>
           </cylinder>
         </geometry>
-
         <surface>
           <friction>
             <ode>
               <mu>0.0</mu>
               <mu2>0.0</mu2>
-              <slip1>1.0</slip1>
-              <slip2>1.0</slip2>
             </ode>
           </friction>
-          <contact>
-            <collide_without_contact>true</collide_without_contact>
-            <ode>
-              <kp>1000000.0</kp>
-              <kd>1.0</kd>
-              <max_vel>0.0</max_vel>
-              <min_depth>0.001</min_depth>
-            </ode>
-          </contact>
         </surface>
       </collision>
 
@@ -89,24 +73,21 @@ SDF_TEMPLATE = """<?xml version="1.0"?>
           <diffuse>1.0 0.5 0.0 1</diffuse>
         </material>
       </visual>
-
-      <velocity_decay>
-        <linear>0.0</linear>
-        <angular>0.0</angular>
-      </velocity_decay>
     </link>
 
-    <plugin name="{name}_planar_move"
-            filename="libgazebo_ros_planar_move.so">
+    <!-- Body-frame velocity commands, like the old planar_move plugin -->
+    <plugin filename="gz-sim-velocity-control-system"
+            name="gz::sim::systems::VelocityControl">
+      <topic>/{name}/cmd_vel</topic>
+    </plugin>
+
+    <!-- Ground-truth pose on /{name}/odom -->
+    <plugin filename="ModelStatePublisherPlugin"
+            name="gazebo_sfm_plugin::ModelStatePublisherPlugin">
       <ros>
         <namespace>/{name}</namespace>
       </ros>
       <update_rate>50</update_rate>
-      <publish_odom>true</publish_odom>
-      <publish_odom_tf>false</publish_odom_tf>
-      <covariance_x>0.0001</covariance_x>
-      <covariance_y>0.0001</covariance_y>
-      <covariance_yaw>0.01</covariance_yaw>
     </plugin>
   </model>
 </sdf>"""
@@ -124,6 +105,7 @@ class MovingObstacleSpawner(Node):
         super().__init__('moving_obstacle_spawner')
 
         self.declare_parameter('waypoint_file', '')
+        self.declare_parameter('world_name', 'default')
         self.declare_parameter('prefix', 'moving_obstacle')
         self.declare_parameter('radius', 0.25)
         self.declare_parameter('height', 1.0)
@@ -163,7 +145,9 @@ class MovingObstacleSpawner(Node):
         if self.mass <= 0.0:
             raise ValueError('mass must be greater than zero')
 
-        self.spawn_client = self.create_client(SpawnEntity, '/spawn_entity')
+        world_name = self.get_parameter('world_name').value
+        self.spawn_client = self.create_client(
+            SpawnEntity, f'/world/{world_name}/create')
         self.obstacles = {}
 
         for key, waypoint_list in config.items():
@@ -206,42 +190,20 @@ class MovingObstacleSpawner(Node):
         if not self.obstacles:
             raise ValueError('No valid obstacle waypoint lists found')
 
-        self.create_subscription(
-            ModelStates,
-            '/gazebo/model_states',
-            self.on_states,
-            10,
-        )
-        self.create_timer(0.05, self.control_step)
-        self.create_timer(5.0, self.disable_gravity_all)
-
-    def disable_gravity_all(self):
-        """Reapply the gravity setting for dynamically spawned models."""
         for name in self.obstacles:
-            try:
-                subprocess.run(
-                    [
-                        'gz',
-                        'model',
-                        '-m',
-                        name,
-                        '--gravity-mode',
-                        'false',
-                    ],
-                    capture_output=True,
-                    timeout=2.0,
-                    check=False,
-                )
-            except Exception as exc:
-                self.get_logger().debug(
-                    f'Could not disable gravity for {name}: {exc}'
-                )
+            self.create_subscription(
+                Odometry,
+                f'/{name}/odom',
+                partial(self.on_odom, name),
+                10,
+            )
+        self.create_timer(0.05, self.control_step)
 
     def spawn_all(self):
         if not self.spawn_client.wait_for_service(timeout_sec=60.0):
             self.get_logger().error(
-                '/spawn_entity unavailable. Is gzserver running with '
-                'libgazebo_ros_factory.so?'
+                'Spawn service unavailable. Is Gazebo running and the '
+                'create service bridged?'
             )
             return
 
@@ -275,15 +237,15 @@ class MovingObstacleSpawner(Node):
             )
 
             request = SpawnEntity.Request()
-            request.name = name
-            request.xml = sdf
-            request.reference_frame = 'world'
+            request.entity_factory.name = name
+            request.entity_factory.sdf = sdf
+            request.entity_factory.relative_to = 'world'
 
-            request.initial_pose = Pose()
-            request.initial_pose.position.x = sx
-            request.initial_pose.position.y = sy
-            request.initial_pose.position.z = sz
-            request.initial_pose.orientation.w = 1.0
+            request.entity_factory.pose = Pose()
+            request.entity_factory.pose.position.x = sx
+            request.entity_factory.pose.position.y = sy
+            request.entity_factory.pose.position.z = sz
+            request.entity_factory.pose.orientation.w = 1.0
 
             future = self.spawn_client.call_async(request)
             rclpy.spin_until_future_complete(self, future)
@@ -294,27 +256,19 @@ class MovingObstacleSpawner(Node):
                     f'Spawned {name} at YAML waypoint '
                     f'({sx:.3f}, {sy:.3f}, {sz:.3f})'
                 )
-                self.disable_gravity_all()
             else:
-                status = response.status_message if response else 'no response'
-                self.get_logger().error(
-                    f'Failed to spawn {name}: {status}'
-                )
+                self.get_logger().error(f'Failed to spawn {name}')
 
-    def on_states(self, message: ModelStates):
-        for index, name in enumerate(message.name):
-            state = self.obstacles.get(name)
-            if state is None:
-                continue
+    def on_odom(self, name, message: Odometry):
+        state = self.obstacles[name]
+        pose = message.pose.pose
+        state['x'] = pose.position.x
+        state['y'] = pose.position.y
 
-            pose = message.pose[index]
-            state['x'] = pose.position.x
-            state['y'] = pose.position.y
-
-            q = pose.orientation
-            sin_yaw = 2.0 * (q.w * q.z + q.x * q.y)
-            cos_yaw = 1.0 - 2.0 * (q.y * q.y + q.z * q.z)
-            state['yaw'] = math.atan2(sin_yaw, cos_yaw)
+        q = pose.orientation
+        sin_yaw = 2.0 * (q.w * q.z + q.x * q.y)
+        cos_yaw = 1.0 - 2.0 * (q.y * q.y + q.z * q.z)
+        state['yaw'] = math.atan2(sin_yaw, cos_yaw)
 
     def control_step(self):
         for name, state in self.obstacles.items():

@@ -1,71 +1,36 @@
-# Need this cuda image
-FROM hardikparwana/cuda118desktop:ros-humble-rmf
+# ROS 2 Lyrical (Ubuntu 26.04) + Gazebo, built from the official OSRF image.
+# Initialise the git submodules before building.
+FROM osrf/ros:lyrical-desktop
 
-RUN apt-get update
-RUN apt-get install -y wget build-essential libncursesw5-dev libssl-dev libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev libffi-dev zlib1g-dev
-RUN apt-get install -y software-properties-common
-RUN apt-get install -y curl
-RUN curl -sS https://bootstrap.pypa.io/get-pip.py | python3.10
-RUN apt-get install -y python3.10-dev
+SHELL ["/bin/bash", "-c"]
 
-RUN apt-get install -y ros-humble-navigation2 ros-humble-nav2-bringup ros-humble-turtlebot3*
-RUN apt-get install -y ros-humble-nav2-simple-commander
-RUN pip3 install -U setuptools
-RUN pip3 install polytope cvxpy jax jaxlib testresources cvxpylayers gurobipy
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    git \
+    python3-colcon-common-extensions \
+    python3-pip \
+    python3-rosdep \
+    ros-lyrical-rmw-cyclonedds-cpp
 
-RUN python3 -m pip install setuptools==58.2.0
-RUN python3 -m pip install networkX
-RUN python3 -m pip install numpy==1.26.4 matplotlib 
-RUN python3 -m pip install matplotlib==3.7.1 pillow==9.5.0 kiwisolver==1.4.4 polytope
-RUN python3 -m pip install myst-parser sphinx sphinx-rtd-theme
+# Install everything the workspace's package.xml files declare
+COPY workspace/src /tmp/src
+RUN (rosdep init || true) \
+    && rosdep update --rosdistro lyrical \
+    && rosdep install --rosdistro lyrical --from-paths /tmp/src --ignore-src -r -y
 
-RUN echo "export PYTHONPATH=\$PYTHONPATH:/home/workspace/src/multi_robot_sim/src" >> ~/.bashrc
-RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
-RUN echo "source /usr/share/gazebo/setup.sh" >> ~/.bashrc
-RUN echo "source /home/workspace/install/local_setup.bash" >> ~/.bashrc
+# lightsfm is header-only (used by gazebo_sfm_plugin)
+RUN mkdir -p /usr/local/include/lightsfm \
+    && cp /tmp/src/lightsfm/include/* /usr/local/include/lightsfm/ \
+    && rm -rf /tmp/src
 
-WORKDIR /home/
+# Used by the task allocation and analysis scripts, not packaged by Ubuntu/rosdep
+RUN pip3 install --break-system-packages ortools plotly
 
-RUN git clone https://github.com/robotics-upo/lightsfm.git
-WORKDIR /home/lightsfm
-RUN make && make install
-
-# Setup SMrTa
-ADD workspace/src/multi_robot_sim/multi_robot_sim_py/multi_robot_sim_py/SMrTa /home/workspace/src/multi_robot_sim/multi_robot_sim_py/multi_robot_sim_py/SMrTa
-WORKDIR /home/workspace/src/multi_robot_sim/multi_robot_sim_py/multi_robot_sim_py/SMrTa
-RUN pip3 install -r requirements.txt
-RUN pip3 install .
-WORKDIR /home/workspace/src/multi_robot_sim/multi_robot_sim_py/multi_robot_sim_py/SMrTa/bitwuzla
-RUN pip3 install .
-RUN echo "export PYTHONPATH=\$PYTHONPATH:$(pwd)/build/src/api/python" >> ~/.bashrc
+RUN echo "source /opt/ros/lyrical/setup.bash" >> ~/.bashrc \
+    && echo "[ -f /home/workspace/install/local_setup.bash ] && source /home/workspace/install/local_setup.bash" >> ~/.bashrc \
+    && echo "alias rgazebo='ros2 launch aws_robomaker_hospital_world view_hospital.launch.py input_file:=/home/workspace/install/multi_robot_sim/share/multi_robot_sim/config/robot_setup_6.json'" >> ~/.bashrc \
+    && echo "alias rnav2='ros2 launch multi_robot_sim test_multi_robot_launch.py input_file:=/home/workspace/src/multi_robot_sim/config/robot_setup_6.json'" >> ~/.bashrc \
+    && echo "alias gcostmap='ros2 launch multi_robot_costmap_plugin multi_robot_costmap_launch.py'" >> ~/.bashrc \
+    && echo "alias rsmrta='ros2 launch multi_robot_sim smrta_multi_robot_launch.py input_file:=/home/workspace/src/multi_robot_sim/config/robot_setup_6.json'" >> ~/.bashrc
 
 WORKDIR /home/workspace
-#RUN add-apt-repository ppa:deadsnakes/ppa
-#RUN apt-get install -y python3.11
-#RUN apt-get install -y python3.11-distutils
-#RUN apt-get install -y python3.11-dev
-#RUN apt-get install -y curl
-#RUN curl -sS https://bootstrap.pypa.io/get-pip.py | python3.11
-
-#RUN python3.11 -m pip install numpy matplotlib
-#RUN python3.11 -m pip install --upgrade "jax[cuda11_pip]" -f https://storage.googleapis.com/jax-releases/jax_cuda_releases.html jaxlib
-
-
-
-#RUN apt-get install -y ros-humble-navigation2 ros-humble-nav2-bringup ros-humble-turtlebot3*
-#RUN apt-get install -y ros-humble-nav2-simple-commander
-#RUN pip3 install --upgrade setuptools
-#RUN pip3 install cvxpy jax jaxlib testresources cvxpylayers
-#RUN pip3 install --upgrade numpy
-#RUN pip3 install gurobipy
-#RUN python3 -m pip install jaxopt
-#RUN pip3 install -U setuptools
-#RUN pip3 install polytope
-#WORKDIR /home/
-#RUN echo "export PYTHONPATH=$PYTHONPATH:/home/workspace/src/multi_robot_sim/src" >> ~/.bashrc
-#RUN echo "source /opt/ros/galactic/setup.bash" >> ~/.bashrc
-#RUN echo "source /usr/share/gazebo/setup.sh" >> ~/.bashrc
-#RUN echo "source /home/workspace/install/local_setup.bash" >> ~/.bashrc
-
-RUN echo "alias rgazebo='ros2 launch aws_robomaker_hospital_world view_hospital.launch.py'" >> ~/.bashrc
-RUN echo "alias rnav2='ros2 launch multi_robot_sim nav2_tb3_aws_launch.py'" >> ~/.bashrc
