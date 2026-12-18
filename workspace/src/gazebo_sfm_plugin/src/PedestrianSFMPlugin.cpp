@@ -1,376 +1,219 @@
 /***********************************************************************/
-/**                                                                    */
 /** PedestrianSFMPlugin.cpp                                            */
 /**                                                                    */
 /** Copyright (c) 2022, Service Robotics Lab (SRL).                    */
 /**                     http://robotics.upo.es                         */
+/** Author: Noé Pérez-Higueras (noeperez@upo.es)                       */
+/** Ported from Gazebo Classic to Gazebo Sim.                          */
 /**                                                                    */
-/** All rights reserved.                                               */
-/**                                                                    */
-/** Authors:                                                           */
-/** Noé Pérez-Higueras (maintainer)                                    */
-/** email: noeperez@upo.es                                             */
-/**                                                                    */
-/** This software may be modified and distributed under the terms      */
-/** of the BSD license. See the LICENSE file for details.              */
-/**                                                                    */
-/** http://www.opensource.org/licenses/BSD-3-Clause                    */
-/**                                                                    */
+/** BSD 3-Clause License, see the LICENSE file for details.            */
 /***********************************************************************/
-
-#include <functional>
-#include <stdio.h>
+#include <algorithm>
+#include <cmath>
+#include <memory>
 #include <string>
+#include <vector>
 
-//#include <ignition/math.hh>
-//#include <ignition/math/gzmath.hh>
-#include <gazebo_sfm_plugin/PedestrianSFMPlugin.h>
+#include <gz/plugin/Register.hh>
+#include <gz/sim/Link.hh>
+#include <gz/sim/System.hh>
+#include <gz/sim/components/Model.hh>
+#include <gz/sim/components/Name.hh>
+#include <lightsfm/sfm.hpp>
 
-using namespace gazebo;
-GZ_REGISTER_MODEL_PLUGIN(PedestrianSFMPlugin)
+#include "gazebo_sfm_plugin/actor_utils.hpp"
 
-#define WALKING_ANIMATION "walking"
+namespace gazebo_sfm_plugin
+{
 
-/////////////////////////////////////////////////
-PedestrianSFMPlugin::PedestrianSFMPlugin() {}
-
-/////////////////////////////////////////////////
-void PedestrianSFMPlugin::Load(physics::ModelPtr _model, sdf::ElementPtr _sdf) {
-  this->sdf = _sdf;
-  this->actor = boost::dynamic_pointer_cast<physics::Actor>(_model);
-  this->world = this->actor->GetWorld();
-
-  this->sfmActor.id = this->actor->GetId();
-
-  // Initialize sfmActor position
-  ignition::math::Vector3d pos = this->actor->WorldPose().Pos();
-  ignition::math::Vector3d rpy = this->actor->WorldPose().Rot().Euler();
-  this->sfmActor.position.set(pos.X(), pos.Y());
-  this->sfmActor.yaw = utils::Angle::fromRadian(rpy.Z()); // yaw
-  ignition::math::Vector3d linvel = this->actor->WorldLinearVel();
-  this->sfmActor.velocity.set(linvel.X(), linvel.Y());
-  this->sfmActor.linearVelocity = linvel.Length();
-  ignition::math::Vector3d angvel = this->actor->WorldAngularVel();
-  this->sfmActor.angularVelocity = angvel.Z(); // Length()
-
-  // Read in the maximum velocity of the pedestrian
-  if (_sdf->HasElement("velocity"))
-    this->sfmActor.desiredVelocity = _sdf->Get<double>("velocity");
-  else
-    this->sfmActor.desiredVelocity = 0.8;
-
-  // Read in the target weight
-
-  // set all parameters here
-
-  if (_sdf->HasElement("goal_weight"))
-    this->sfmActor.params.forceFactorDesired = _sdf->Get<double>("goal_weight");
-  else
-    this->sfmActor.params.forceFactorDesired = 2.0;
-  // Read in the obstacle weight
-  if (_sdf->HasElement("obstacle_weight"))
-    this->sfmActor.params.forceFactorObstacle = _sdf->Get<double>("obstacle_weight");
-  else
-    this->sfmActor.params.forceFactorObstacle = 80.0;
-  // Read in the social weight
-  if (_sdf->HasElement("social_weight"))
-    this->sfmActor.params.forceFactorSocial = _sdf->Get<double>("social_weight");
-  else
-    this->sfmActor.params.forceFactorSocial = 15.0;
-  // Read in the group gaze weight
-  if (_sdf->HasElement("group_gaze_weight"))
-    this->sfmActor.params.forceFactorGroupGaze = _sdf->Get<double>("group_gaze_weight");
-  else
-    this->sfmActor.params.forceFactorGroupGaze = 3.0;
-  // Read in the group coherence weight
-  if (_sdf->HasElement("group_coh_weight"))
-    this->sfmActor.params.forceFactorGroupCoherence = _sdf->Get<double>("group_coh_weight");
-  else
-    this->sfmActor.params.forceFactorGroupCoherence = 2.0;
-  // Read in the group repulsion weight
-  if (_sdf->HasElement("group_rep_weight"))
-    this->sfmActor.params.forceFactorGroupRepulsion = _sdf->Get<double>("group_rep_weight");
-  else
-    this->sfmActor.params.forceFactorGroupRepulsion = 1.0;
-
-  // Read in the animation factor (applied in the OnUpdate function).
-  if (_sdf->HasElement("animation_factor"))
-    this->animationFactor = _sdf->Get<double>("animation_factor");
-  else
-    this->animationFactor = 5.1;//4.5;
-
-  if (_sdf->HasElement("animation_name")) {
-    this->animationName = _sdf->Get<std::string>("animation_name");
-  } else
-    this->animationName = WALKING_ANIMATION;
-
-  if (_sdf->HasElement("people_distance"))
-    this->peopleDistance = _sdf->Get<double>("people_distance");
-  else
-    this->peopleDistance = 6.0;//5.0;
-
-  // Read in the pedestrians in your walking group
-  if (_sdf->HasElement("group")) {
-    this->sfmActor.groupId = this->sfmActor.id;
-    sdf::ElementPtr modelElem = _sdf->GetElement("group")->GetElement("model");
-    while (modelElem) {
-      this->groupNames.push_back(modelElem->Get<std::string>());
-      modelElem = modelElem->GetNextElement("model");
+class PedestrianSFMPlugin
+  : public gz::sim::System,
+  public gz::sim::ISystemConfigure,
+  public gz::sim::ISystemPreUpdate
+{
+public:
+  void Configure(
+    const gz::sim::Entity & entity, const std::shared_ptr<const sdf::Element> & sdf,
+    gz::sim::EntityComponentManager & ecm, gz::sim::EventManager &) override
+  {
+    if (!ecm.Component<gz::sim::components::Actor>(entity)) {
+      gzerr << "PedestrianSFMPlugin must be attached to an <actor>.\n";
+      return;
     }
-    this->sfmActor.groupId = this->sfmActor.id;
-  } else
-    this->sfmActor.groupId = -1;
+    entity_ = entity;
+    initActorPose(ecm, entity);
 
-  // Read in the other obstacles to ignore
-  if (_sdf->HasElement("ignore_obstacles")) {
-    sdf::ElementPtr modelElem =
-        _sdf->GetElement("ignore_obstacles")->GetElement("model");
-    while (modelElem) {
-      this->ignoreModels.push_back(modelElem->Get<std::string>());
-      modelElem = modelElem->GetNextElement("model");
-    }
-  }
-  // Add our own name to models we should ignore when avoiding obstacles.
-  this->ignoreModels.push_back(this->actor->GetName());
-  // Add the other pedestrians to the ignored obstacles
-  for (unsigned int i = 0; i < this->world->ModelCount(); ++i) {
-    physics::ModelPtr model = this->world->ModelByIndex(i); // GetModel(i);
+    const auto pose = actorPose(ecm, entity);
+    agent_.id = static_cast<int>(entity);
+    agent_.position.set(pose.Pos().X(), pose.Pos().Y());
+    agent_.yaw = utils::Angle::fromRadian(pose.Rot().Yaw());
 
-    if (model->GetId() != this->actor->GetId() &&
-        ((int)model->GetType() == (int)this->actor->GetType())) {
-      this->ignoreModels.push_back(model->GetName());
-    }
-  }
+    agent_.desiredVelocity = sdf->Get<double>("velocity", 0.8).first;
+    agent_.params.forceFactorDesired = sdf->Get<double>("goal_weight", 2.0).first;
+    agent_.params.forceFactorObstacle = sdf->Get<double>("obstacle_weight", 80.0).first;
+    agent_.params.forceFactorSocial = sdf->Get<double>("social_weight", 15.0).first;
+    agent_.params.forceFactorGroupGaze = sdf->Get<double>("group_gaze_weight", 3.0).first;
+    agent_.params.forceFactorGroupCoherence = sdf->Get<double>("group_coh_weight", 2.0).first;
+    agent_.params.forceFactorGroupRepulsion = sdf->Get<double>("group_rep_weight", 1.0).first;
+    animation_factor_ = sdf->Get<double>("animation_factor", 5.1).first;
+    people_distance_ = sdf->Get<double>("people_distance", 6.0).first;
 
-  this->connections.push_back(event::Events::ConnectWorldUpdateBegin(
-      std::bind(&PedestrianSFMPlugin::OnUpdate, this, std::placeholders::_1)));
+    auto element = std::const_pointer_cast<sdf::Element>(sdf);
+    group_names_ = readList(element, "group");
+    agent_.groupId = element->HasElement("group") ? agent_.id : -1;
+    ignore_names_ = readList(element, "ignore_obstacles");
 
-  this->Reset();
-}
-
-/////////////////////////////////////////////////
-void PedestrianSFMPlugin::Reset() {
-  // this->velocity = 0.8;
-  this->lastUpdate = 0;
-
-  // Read in the goals to reach
-  if (this->sdf->HasElement("trajectory")) {
-    sdf::ElementPtr modelElemCyclic =
-        this->sdf->GetElement("trajectory")->GetElement("cyclic");
-
-    if (modelElemCyclic)
-      this->sfmActor.cyclicGoals = modelElemCyclic->Get<bool>();
-
-    sdf::ElementPtr modelElem =
-        this->sdf->GetElement("trajectory")->GetElement("waypoint");
-    while (modelElem) {
-      ignition::math::Vector3d g = modelElem->Get<ignition::math::Vector3d>();
-      sfm::Goal goal;
-      goal.center.set(g.X(), g.Y());
-      goal.radius = 0.3;
-      this->sfmActor.goals.push_back(goal);
-      modelElem = modelElem->GetNextElement("waypoint");
-    }
-  }
-
-  auto skelAnims = this->actor->SkeletonAnimations();
-  if (skelAnims.find(this->animationName) == skelAnims.end()) {
-    gzerr << "Skeleton animation " << this->animationName << " not found.\n";
-  } else {
-    // Create custom trajectory
-    this->trajectoryInfo.reset(new physics::TrajectoryInfo());
-    this->trajectoryInfo->type = this->animationName;
-    this->trajectoryInfo->duration = 1.0;
-
-    this->actor->SetCustomTrajectory(this->trajectoryInfo);
-  }
-}
-
-/////////////////////////////////////////////////
-void PedestrianSFMPlugin::HandleObstacles() {
-  // std::cout << "Nu  models: " << this->world->ModelCount() << std::endl;
-  double minDist = 10000.0;
-  ignition::math::Vector3d closest_obs;
-  ignition::math::Vector3d closest_obs2;
-  this->sfmActor.obstacles1.clear();
-
-  std::string obj_name = "";
-  for (unsigned int i = 0; i < this->world->ModelCount(); ++i) {
-    physics::ModelPtr model = this->world->ModelByIndex(i); // GetModel(i);
-    // std::cout << "Mode name: " << model->GetName() << std::endl;
-    if (std::find(this->ignoreModels.begin(), this->ignoreModels.end(),
-                  model->GetName()) == this->ignoreModels.end()) {
-                    
-      ignition::math::Vector3d actorPos = this->actor->WorldPose().Pos();
-      ignition::math::Vector3d modelPos = model->WorldPose().Pos();
-      // std::cout << "Mode name: " << model->GetName() << " my loc: " << actorPos << " obs pos: " << modelPos << "bounding box: " <<  model->BoundingBox() << std::endl;
-      
-      std::vector<physics::LinkPtr> links = model->GetLinks();
-      ignition::math::Vector3d linkPos = links[0]->WorldPose().Pos();
-
-      // std::tuple<bool, double, ignition::math::Vector3d> intersect =
-      //     model->BoundingBox().Intersect(modelPos, actorPos, 0.05, 8.0);
-      
-      std::tuple<bool, double, ignition::math::Vector3d> intersect =
-          model->BoundingBox().Intersect(linkPos, actorPos, 0.05, 8.0);
-      
-      
-      // for( unsigned int links_i=0; links_i<links.size(); links_i++ ){
-      //   std::cout << links[links_i]->GetName() << " pos: " <<  links[links_i]->WorldPose().Pos() <<  "\n";
-      // }
-      // std::cout << "Link: " << model->GetLinks;
-      if (std::get<0>(intersect) == true) {
-
-        // ignition::math::Vector3d = model->BoundingBox().Center();
-        // double approximated_radius = std::max(model->BoundingBox().XLength(),
-        //                                      model->BoundingBox().YLength());
-
-        // ignition::math::Vector3d offset1 = modelPos - actorPos;
-        // double modelDist1 = offset1.Length();
-        // double dist1 = actorPos.Distance(modelPos);
-
-        ignition::math::Vector3d offset = std::get<2>(intersect) - actorPos;
-        double modelDist = offset.Length(); // - approximated_radius;
-        // double dist2 = actorPos.Distance(std::get<2>(intersect));
-
-        if (modelDist < minDist) {
-          minDist = modelDist;
-          // closest_obs = offset;
-          closest_obs = std::get<2>(intersect);
-          obj_name = model->GetName();
-          // std::cout << "Mode name: " << model->GetName() << " my loc: " << actorPos << " obs pos: " << modelPos << "bounding box: " <<  model->BoundingBox() << std::endl;
+    if (element->HasElement("trajectory")) {
+      auto trajectory = element->GetElement("trajectory");
+      if (trajectory->HasElement("cyclic")) {
+        agent_.cyclicGoals = trajectory->Get<bool>("cyclic");
+      }
+      if (trajectory->HasElement("waypoint")) {
+        for (auto w = trajectory->GetElement("waypoint"); w; w = w->GetNextElement("waypoint")) {
+          const auto point = w->Get<gz::math::Vector3d>();
+          sfm::Goal goal;
+          goal.center.set(point.X(), point.Y());
+          goal.radius = 0.3;
+          agent_.goals.push_back(goal);
         }
       }
     }
+
+    gz::sim::Actor(entity).SetAnimationName(
+      ecm, sdf->Get<std::string>("animation_name", "walking").first);
   }
 
-  // printf("Actor %s x: %.2f y: %.2f\n", this->actor->GetName().c_str(),
-  //        this->actor->WorldPose().Pos().X(),
-  //        this->actor->WorldPose().Pos().Y());
-  // printf("Model offset x: %.2f y: %.2f\n", closest_obs.X(), closest_obs.Y());
-  // printf("Model intersec x: %.2f y: %.2f\n\n", closest_obs2.X(),
-  //        closest_obs2.Y());
-  if (minDist <= 10.0) {
-    // std::cout << "Min dist object: " << obj_name << std::endl;
-    utils::Vector2d ob(closest_obs.X(), closest_obs.Y());
-    this->sfmActor.obstacles1.push_back(ob);
+  void PreUpdate(
+    const gz::sim::UpdateInfo & info, gz::sim::EntityComponentManager & ecm) override
+  {
+    if (entity_ == gz::sim::kNullEntity || info.paused) {
+      return;
+    }
+    const double dt = std::chrono::duration<double>(info.dt).count();
+    if (dt <= 0.0) {
+      return;
+    }
+
+    const auto pose = actorPose(ecm, entity_);
+    handleObstacles(ecm, pose);
+    auto others = otherPedestrians(ecm, pose);
+
+    sfm::SFM.computeForces(agent_, others);
+    sfm::SFM.updatePosition(agent_, dt);
+
+    // Turn gradually instead of snapping when the heading changes sharply.
+    double yaw = agent_.yaw.toRadian();
+    const double diff = std::remainder(yaw - pose.Rot().Yaw(), 2.0 * M_PI);
+    if (std::fabs(diff) > 10.0 * M_PI / 180.0) {
+      yaw = pose.Rot().Yaw() + diff * 0.005;
+    }
+
+    const double travelled = std::hypot(
+      agent_.position.getX() - pose.Pos().X(), agent_.position.getY() - pose.Pos().Y());
+    setActorPose(ecm, entity_, agent_.position.getX(), agent_.position.getY(), yaw);
+    advanceAnimation(ecm, entity_, animation_time_, travelled * animation_factor_);
   }
-}
 
-/////////////////////////////////////////////////
-void PedestrianSFMPlugin::HandlePedestrians() {
-  this->otherActors.clear();
-
-  for (unsigned int i = 0; i < this->world->ModelCount(); ++i) {
-    physics::ModelPtr model = this->world->ModelByIndex(i); // GetModel(i);
-
-    if (model->GetId() != this->actor->GetId() &&
-        ((int)model->GetType() == (int)this->actor->GetType())) {
-      // printf("Actor %i has detected actor %i!\n", this->actor->GetId(),
-      //        model->GetId());
-
-      std::vector<physics::LinkPtr> links = model->GetLinks();
-      ignition::math::Vector3d linkPos = links[0]->WorldPose().Pos();
-       ignition::math::Vector3d linkVel = links[0]->WorldLinearVel();
-
-      ignition::math::Pose3d modelPose = model->WorldPose();
-      ignition::math::Vector3d pos = modelPose.Pos() - this->actor->WorldPose().Pos();
-      // std::cout << "Actor pos: " << this->actor->WorldPose().Pos() << " model pos " << modelPose.Pos() << " Model Link pos " << linkPos << " Vel " << linkVel << std::endl;
-      if (pos.Length() < this->peopleDistance) {
-        sfm::Agent ped;
-        ped.id = model->GetId();
-        ped.position.set(modelPose.Pos().X(), modelPose.Pos().Y());
-        ignition::math::Vector3d rpy = modelPose.Rot().Euler();
-        ped.yaw = utils::Angle::fromRadian(rpy.Z());
-
-        ped.radius = this->sfmActor.radius;
-        ignition::math::Vector3d linvel = model->WorldLinearVel();
-        ped.velocity.set(linvel.X(), linvel.Y());
-        ped.linearVelocity = linvel.Length();
-        // std::cout << model->GetName() <<  " ped velocity: " << ped.linearVelocity << " X: " << linvel.X() << "Y: " << linvel.Y() <<  std::endl;
-        ignition::math::Vector3d angvel = model->WorldAngularVel();
-        ped.angularVelocity = angvel.Z(); // Length()
-
-        // check if the ped belongs to my group
-        if (this->sfmActor.groupId != -1) {
-          std::vector<std::string>::iterator it;
-          it = find(groupNames.begin(), groupNames.end(), model->GetName());
-          if (it != groupNames.end())
-            ped.groupId = this->sfmActor.groupId;
-          else
-            ped.groupId = -1;
-        }
-        this->otherActors.push_back(ped);
+private:
+  static std::vector<std::string> readList(sdf::ElementPtr element, const std::string & tag)
+  {
+    std::vector<std::string> names;
+    if (element->HasElement(tag) && element->GetElement(tag)->HasElement("model")) {
+      for (auto m = element->GetElement(tag)->GetElement("model"); m;
+        m = m->GetNextElement("model"))
+      {
+        names.push_back(m->Get<std::string>());
       }
     }
+    return names;
   }
-  // printf("Actor %s has detected %i actors!\n",
-  // this->actor->GetName().c_str(),
-  //        (int)this->otherActors.size());
-}
 
-/////////////////////////////////////////////////
-void PedestrianSFMPlugin::OnUpdate(const common::UpdateInfo &_info) {
-  // Time delta
+  // Closest point of any non-ignored model's collision box.
+  void handleObstacles(gz::sim::EntityComponentManager & ecm, const gz::math::Pose3d & pose)
+  {
+    agent_.obstacles1.clear();
+    double min_distance = 10000.0;
+    gz::math::Vector3d closest;
 
-  ignition::math::Vector3d rpy_temp = this->actor->WorldPose().Rot().Euler();
-  // utils::Angle add_temp = utils::Angle::fromRadian(1.5707);
-  // std::cout << "Actor yaw: " << (rpy_temp.Z()-1.57079)*180/3.14 << std::endl;; // yaw
+    ecm.Each<gz::sim::components::Model, gz::sim::components::Name>(
+      [&](const gz::sim::Entity & model, const gz::sim::components::Model *,
+      const gz::sim::components::Name * name) -> bool
+      {
+        if (std::find(ignore_names_.begin(), ignore_names_.end(), name->Data()) !=
+        ignore_names_.end())
+        {
+          return true;
+        }
+        for (const auto link_entity : gz::sim::Model(model).Links(ecm)) {
+          gz::sim::Link link(link_entity);
+          auto box = link.WorldAxisAlignedBox(ecm);
+          if (!box) {
+            link.EnableBoundingBoxChecks(ecm);  // Filled in by the next step
+            continue;
+          }
+          const auto origin = gz::sim::worldPose(link_entity, ecm).Pos();
+          // Same ray as the original plugin: the actor position is passed as direction.
+          const auto hit = box->Intersect(origin, pose.Pos(), 0.05, 8.0);
+          if (std::get<0>(hit)) {
+            const double distance = (std::get<2>(hit) - pose.Pos()).Length();
+            if (distance < min_distance) {
+              min_distance = distance;
+              closest = std::get<2>(hit);
+            }
+          }
+        }
+        return true;
+      });
 
-  double dt = (_info.simTime - this->lastUpdate).Double();
-
-  ignition::math::Pose3d actorPose = this->actor->WorldPose();
-
-  // update closest obstacle
-  HandleObstacles();
-
-  // update pedestrian around
-  HandlePedestrians();
-
-  // Compute Social Forces
-  sfm::SFM.computeForces(this->sfmActor, this->otherActors);
-
-  // Update model
-  sfm::SFM.updatePosition(this->sfmActor, dt);
-
-  utils::Angle h = this->sfmActor.yaw;
-  utils::Angle add = utils::Angle::fromRadian(1.5707);
-  h = h + add;
-  double yaw = h.toRadian();
-  // double yaw = this->sfmActor.yaw.toRadian();
-  // Rotate in place, instead of jumping.
-  // if (std::abs(yaw.Radian()) > IGN_DTOR(10))
-  //{
-  //  ActorPose.Rot() = ignition::math::Quaterniond(1.5707, 0, rpy.Z()+
-  //      yaw.Radian()*0.001);
-  //}
-  // else
-  //{
-  ignition::math::Vector3d rpy = actorPose.Rot().Euler();
-  utils::Angle current = utils::Angle::fromRadian(rpy.Z());
-  double diff = (h - current).toRadian();
-  if (std::fabs(diff) > IGN_DTOR(10)) {
-    current = current + utils::Angle::fromRadian(diff * 0.005);
-    yaw = current.toRadian();
+    if (min_distance <= 10.0) {
+      agent_.obstacles1.push_back(utils::Vector2d(closest.X(), closest.Y()));
+    }
   }
-  actorPose.Pos().X(this->sfmActor.position.getX());
-  actorPose.Pos().Y(this->sfmActor.position.getY());
-  actorPose.Rot() =
-      ignition::math::Quaterniond(1.5707, 0, yaw); // rpy.Z()+yaw.Radian());
-  //}
 
-  // Make sure the actor stays within bounds
-  // actorPose.Pos().X(std::max(-3.0, std::min(3.5, actorPose.Pos().X())));
-  // actorPose.Pos().Y(std::max(-10.0, std::min(2.0, actorPose.Pos().Y())));
-  actorPose.Pos().Z(1.2138);
+  std::vector<sfm::Agent> otherPedestrians(
+    gz::sim::EntityComponentManager & ecm, const gz::math::Pose3d & pose)
+  {
+    std::vector<sfm::Agent> others;
+    ecm.Each<gz::sim::components::Actor, gz::sim::components::Name>(
+      [&](const gz::sim::Entity & other, const gz::sim::components::Actor *,
+      const gz::sim::components::Name * name) -> bool
+      {
+        if (other == entity_) {
+          return true;
+        }
+        const auto other_pose = actorPose(ecm, other);
+        if ((other_pose.Pos() - pose.Pos()).Length() < people_distance_) {
+          sfm::Agent ped;
+          ped.id = static_cast<int>(other);
+          ped.position.set(other_pose.Pos().X(), other_pose.Pos().Y());
+          ped.yaw = utils::Angle::fromRadian(other_pose.Rot().Yaw());
+          ped.radius = agent_.radius;
+          // Actors are moved kinematically and have no physics velocity, as before.
+          ped.velocity.set(0.0, 0.0);
+          ped.linearVelocity = 0.0;
+          ped.angularVelocity = 0.0;
+          const bool in_group = agent_.groupId != -1 &&
+          std::find(group_names_.begin(), group_names_.end(), name->Data()) != group_names_.end();
+          ped.groupId = in_group ? agent_.groupId : -1;
+          others.push_back(ped);
+        }
+        return true;
+      });
+    return others;
+  }
 
-  // Distance traveled is used to coordinate motion with the walking
-  // animation
-  double distanceTraveled =
-      (actorPose.Pos() - this->actor->WorldPose().Pos()).Length();
+  gz::sim::Entity entity_{gz::sim::kNullEntity};
+  sfm::Agent agent_;
+  std::vector<std::string> group_names_;
+  std::vector<std::string> ignore_names_;
+  std::chrono::steady_clock::duration animation_time_{0};
+  double animation_factor_{5.1};
+  double people_distance_{6.0};
+};
 
-  this->actor->SetWorldPose(actorPose, false, false);
-  this->actor->SetScriptTime(this->actor->ScriptTime() +
-                             (distanceTraveled * this->animationFactor));
-  this->lastUpdate = _info.simTime;
-}
+}  // namespace gazebo_sfm_plugin
+
+GZ_ADD_PLUGIN(
+  gazebo_sfm_plugin::PedestrianSFMPlugin, gz::sim::System,
+  gazebo_sfm_plugin::PedestrianSFMPlugin::ISystemConfigure,
+  gazebo_sfm_plugin::PedestrianSFMPlugin::ISystemPreUpdate)

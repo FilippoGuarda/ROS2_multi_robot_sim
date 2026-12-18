@@ -25,9 +25,11 @@ def parse_arguments(argv):
     return args
 
 def get_scenario_file_from_arguments(arguments):
-    parser = argparse.ArgumentParser(description='Start multi-robot hospital simulation')
+    parser = argparse.ArgumentParser(
+        add_help=False, allow_abbrev=False,  # '-headless' must not be read as '-h'
+       description='Start multi-robot hospital simulation')
     parser.add_argument('-input_file', type=str, help='Scenario file', required=True)
-    args = parser.parse_args(arguments)
+    args, _ = parser.parse_known_args(arguments)  # ignore other launch args
     return args.input_file
 
 def get_robot_positions(file):

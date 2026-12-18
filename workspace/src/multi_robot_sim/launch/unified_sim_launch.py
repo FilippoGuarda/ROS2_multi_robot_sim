@@ -50,10 +50,12 @@ def generate_launch_description():
 
     gazebo_group = GroupAction(
     scoped=True, forwarding=False,
+    launch_configurations={'headless': LaunchConfiguration('headless')},
     actions=[gazebo_include])
 
     smrta_group = GroupAction(
         scoped=True, forwarding=False,
+        launch_configurations={'use_rviz': LaunchConfiguration('use_rviz')},
         actions=[smrta_include])
 
 
@@ -70,6 +72,10 @@ def generate_launch_description():
         #     'costmap_delay',
         #     default_value='30.0',
         #     description='Seconds to wait after Gazebo before starting costmap fusion'),
+        DeclareLaunchArgument(
+            'headless', default_value='False', description='Run Gazebo without its GUI'),
+        DeclareLaunchArgument(
+            'use_rviz', default_value='True', description='Whether to start RViz'),
         # Must run BEFORE the includes so sys.argv is populated first
         OpaqueFunction(function=_inject_scenario_arg),
         gazebo_group,

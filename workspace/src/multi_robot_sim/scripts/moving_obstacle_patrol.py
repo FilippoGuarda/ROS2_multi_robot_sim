@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Waypoint patrol node for a gazebo_ros_planar_move-driven moving obstacle.
+"""Waypoint patrol node for a VelocityControl-driven moving obstacle.
 
-Subscribes to /gazebo/model_states for ground-truth pose and publishes
+Subscribes to the obstacle's ground-truth odometry and publishes
 geometry_msgs/Twist on the obstacle's cmd_vel topic to drive it through a
 cyclic list of waypoints.
 
 Parameters:
     model_name       Gazebo model name of the obstacle (as named in the world SDF)
-    cmd_vel_topic    Full topic of the planar move plugin input
-    states_topic     ModelStates topic from gazebo_ros_state
+    cmd_vel_topic    Full topic of the velocity command (bridged to Gazebo)
+    states_topic     nav_msgs/Odometry topic from ModelStatePublisherPlugin
     linear_speed     Forward speed in m/s
     goal_tolerance   Waypoint switch distance in m
     kp_yaw           Proportional gain on heading error
@@ -20,7 +20,7 @@ import math
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
-from gazebo_msgs.msg import ModelStates
+from nav_msgs.msg import Odometry
 
 
 class MovingObstaclePatrol(Node):
@@ -30,7 +30,7 @@ class MovingObstaclePatrol(Node):
 
         self.declare_parameter('model_name', 'moving_obstacle_1')
         self.declare_parameter('cmd_vel_topic', '/moving_obstacle_1/cmd_vel')
-        self.declare_parameter('states_topic', '/gazebo/model_states')
+        self.declare_parameter('states_topic', '/moving_obstacle_1/odom')
         self.declare_parameter('linear_speed', 0.4)
         self.declare_parameter('goal_tolerance', 0.3)
         self.declare_parameter('kp_yaw', 2.0)
@@ -58,19 +58,15 @@ class MovingObstaclePatrol(Node):
         self.yaw = 0.0
 
         self.pub = self.create_publisher(Twist, cmd_topic, 10)
-        self.create_subscription(ModelStates, states_topic, self.on_states, 10)
+        self.create_subscription(Odometry, states_topic, self.on_states, 10)
         self.create_timer(0.05, self.control_step)
 
         self.get_logger().info(
             f'Patrolling {self.model_name} through {len(self.waypoints)} waypoints')
 
-    def on_states(self, msg: ModelStates):
-        try:
-            i = msg.name.index(self.model_name)
-        except ValueError:
-            return
-        p = msg.pose[i].position
-        q = msg.pose[i].orientation
+    def on_states(self, msg: Odometry):
+        p = msg.pose.pose.position
+        q = msg.pose.pose.orientation
         self.x = p.x
         self.y = p.y
         siny = 2.0 * (q.w * q.z + q.x * q.y)

@@ -1,5 +1,8 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.16)
 project(gazebo_sfm_plugin)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
@@ -7,148 +10,44 @@ endif()
 
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
-find_package(gazebo_ros REQUIRED)
-find_package(gazebo_msgs REQUIRED)
-find_package(nav_msgs REQUIRED)
-find_package(Boost REQUIRED COMPONENTS thread)
-find_package(gazebo REQUIRED)
 find_package(geometry_msgs REQUIRED)
-find_package(gazebo_dev REQUIRED)
-find_package(tf2 REQUIRED)
-find_package(tf2_geometry_msgs REQUIRED)
-find_package(tf2_ros REQUIRED)
+find_package(nav_msgs REQUIRED)
+find_package(gz_plugin_vendor REQUIRED)
+find_package(gz-plugin REQUIRED COMPONENTS register)
+find_package(gz_sim_vendor REQUIRED)
+find_package(gz-sim REQUIRED)
 
-link_directories(${gazebo_dev_LIBRARY_DIRS})
+# Header-only; install it with `make install` in src/lightsfm
+find_path(LIGHTSFM_INCLUDE_DIR lightsfm/sfm.hpp REQUIRED)
 
-include_directories(include)
-include_directories(SYSTEM
-  /usr/local/include  #to find lightsfm
-  ${Boost_INCLUDE_DIRS}
-  # ${catkin_INCLUDE_DIRS}
-  ${GAZEBO_INCLUDE_DIRS}
+set(PLUGINS
+  PedestrianSFMPlugin
+  ActorStatePublisherPlugin
+  ActorVelocitySubscriberPlugin
+  ModelStatePublisherPlugin
 )
 
-link_directories(
-  # ${catkin_LIBRARY_DIRS}
-  ${GAZEBO_LIBRARY_DIRS}
-)
+foreach(plugin ${PLUGINS})
+  add_library(${plugin} SHARED src/${plugin}.cpp)
+  target_include_directories(${plugin} PRIVATE include)
+  target_include_directories(${plugin} SYSTEM PRIVATE ${LIGHTSFM_INCLUDE_DIR})
+  target_link_libraries(${plugin}
+    rclcpp::rclcpp
+    ${geometry_msgs_TARGETS}
+    ${nav_msgs_TARGETS}
+    gz-plugin::register
+    gz-sim::gz-sim
+  )
+endforeach()
 
-# gazebo_ros_diff_drive
-# add_library(GazeboRosDiffDrivePlugin SHARED src/gazebo_ros_diff_drive.cpp
-# )
-# target_include_directories(GazeboRosDiffDrivePlugin PUBLIC include)
-# ament_target_dependencies(GazeboRosDiffDrivePlugin
-#   "gazebo_dev"
-#   "gazebo_ros"
-#   "geometry_msgs"
-#   "nav_msgs"
-#   "rclcpp"
-#   "tf2" 1
-#   "tf2_geometry_msgs"
-#   "tf2_ros"
-# )
-# ament_export_libraries(GazeboRosDiffDrivePlugin)
-# target_link_libraries(GazeboRosDiffDrivePlugin ${GAZEBO_LIBRARIES}) #${Boost_LIBRARIES
-# install(TARGETS GazeboRosDiffDrivePlugin
-#   ARCHIVE DESTINATION lib
-#   LIBRARY DESTINATION lib
-#   RUNTIME DESTINATION bin
-# )
-
-
-add_library(PedestrianSFMPlugin SHARED src/PedestrianSFMPlugin.cpp)
-target_include_directories(PedestrianSFMPlugin PUBLIC include)
-ament_target_dependencies(PedestrianSFMPlugin 
-  "rclcpp" 
-  "gazebo" 
-  "gazebo_ros"
-)
-ament_export_libraries(PedestrianSFMPlugin)
-target_link_libraries(PedestrianSFMPlugin ${GAZEBO_LIBRARIES}) #${Boost_LIBRARIES
-
-install(TARGETS PedestrianSFMPlugin
-  ARCHIVE DESTINATION lib
+install(TARGETS ${PLUGINS}
   LIBRARY DESTINATION lib
-  RUNTIME DESTINATION bin
+)
+install(DIRECTORY launch worlds media/models
+  DESTINATION share/${PROJECT_NAME}
 )
 
-add_library(ActorStatePublisherPlugin SHARED
-  src/ActorStatePublisherPlugin.cpp
-)
-target_include_directories(ActorStatePublisherPlugin PUBLIC include)
-ament_target_dependencies(ActorStatePublisherPlugin
-  "gazebo_ros"
-  "gazebo_dev"
-  "geometry_msgs"
-  "nav_msgs"
-  "rclcpp"
-  "tf2"
-  "tf2_geometry_msgs"
-  "tf2_ros"
-)
-ament_export_libraries(ActorStatePublisherPlugin)
-install(TARGETS ActorStatePublisherPlugin
-  ARCHIVE DESTINATION lib
-  LIBRARY DESTINATION lib
-  RUNTIME DESTINATION bin
-)
-
-add_library(ActorVelocitySubscriberPlugin SHARED
-  src/ActorVelocitySubscriberPlugin.cpp
-)
-target_include_directories(ActorVelocitySubscriberPlugin PUBLIC include)
-ament_target_dependencies(ActorVelocitySubscriberPlugin
-  "gazebo_ros"
-  "gazebo_dev"
-  "geometry_msgs"
-  "nav_msgs"
-  "rclcpp"
-  "tf2"
-  "tf2_geometry_msgs"
-  "tf2_ros"
-)
-ament_export_libraries(ActorVelocitySubscriberPlugin)
-install(TARGETS ActorVelocitySubscriberPlugin
-  ARCHIVE DESTINATION lib
-  LIBRARY DESTINATION lib
-  RUNTIME DESTINATION bin
-)
-
-
-add_library(ModelStatePublisherPlugin SHARED
-  src/ModelStatePublisherPlugin.cpp
-)
-target_include_directories(ModelStatePublisherPlugin PUBLIC include)
-ament_target_dependencies(ModelStatePublisherPlugin
-  "gazebo_ros"
-  "gazebo_dev"
-  "geometry_msgs"
-  "nav_msgs"
-  "rclcpp"
-  "tf2"
-  "tf2_geometry_msgs"
-  "tf2_ros"
-)
-ament_export_libraries(ModelStatePublisherPlugin)
-install(TARGETS ModelStatePublisherPlugin
-  ARCHIVE DESTINATION lib
-  LIBRARY DESTINATION lib
-  RUNTIME DESTINATION bin
-)
-
-install(DIRECTORY include/
-        DESTINATION include
-)
-install(DIRECTORY launch/
-   DESTINATION share/${PROJECT_NAME}/launch
-)
-install(DIRECTORY worlds/
-   DESTINATION share/${PROJECT_NAME}/worlds
-)
-install(DIRECTORY media/models
-   DESTINATION share/${PROJECT_NAME}/
-)
-
-
+# Let Gazebo find the plugins and the actor meshes once the workspace is sourced
+ament_environment_hooks("${CMAKE_CURRENT_SOURCE_DIR}/hooks/gazebo_sfm_plugin.dsv.in")
 
 ament_package()
